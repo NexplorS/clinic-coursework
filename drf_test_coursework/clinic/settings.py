@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Папка backend/
+# Папка drf_test_coursework/
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 

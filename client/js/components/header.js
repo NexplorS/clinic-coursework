@@ -15,7 +15,7 @@ const LINKS = [
     { href: 'album.html', text: 'Альбом' },
 ];
 
-/** Имя текущей страницы: '/frontend/doctors.html' -> 'doctors.html' */
+/** Имя текущей страницы: '/client/doctors.html' -> 'doctors.html' */
 function currentPage() {
     return window.location.pathname.split('/').pop() || 'index.html';
 }

@@ -7,7 +7,7 @@ venv/
 # Секреты и локальные данные (на GitHub не загружаем)
 .env
 *.sqlite3
-backend/media/
+drf_test_coursework/media/
 
 # Редакторы и система
 .idea/
