@@ -1,0 +1,179 @@
+"""
+Настройки проекта «Клиника» (курсовая работа по Django REST Framework).
+
+Все секретные данные (подключение к БД, секретный ключ, адрес админки)
+берутся из файла .env, чтобы не хранить их в коде и на GitHub.
+Пример файла лежит рядом: .env.example
+"""
+import os
+from datetime import timedelta
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Папка backend/
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# ---------------------------------------- БЕЗОПАСНОСТЬ ----------------------------------------
+
+SECRET_KEY = os.getenv(
+    'SECRET_KEY',
+    'django-insecure-j(8@lq42c601130d_i&xhlhksr@j2t!jp@93q6-g&oy21c8c9!',
+)
+
+# В .env пишем DEBUG=True для разработки
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
+
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+# Адрес админ-панели берём из .env, чтобы его нельзя было просто угадать (/admin/)
+ADMIN_URL = os.getenv('SECRET_ADMIN_URL', 'admin')
+
+
+# ---------------------------------------- ПРИЛОЖЕНИЯ ----------------------------------------
+
+INSTALLED_APPS = [
+    'corsheaders',
+    'rest_framework',
+    'rest_framework_simplejwt',
+
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    # Наши приложения
+    'core.apps.CoreConfig',                   # общие permissions, пагинация, команды
+    'accounts.apps.AccountsConfig',           # пациенты: регистрация, профиль
+    'doctors.apps.DoctorsConfig',             # специальности и врачи
+    'appointments.apps.AppointmentsConfig',   # записи на приём и оценки
+    'content.apps.ContentConfig',             # доска объявлений и альбом клиники
+]
+
+MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  # должен стоять как можно выше
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+ROOT_URLCONF = 'clinic.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'clinic.wsgi.application'
+
+
+# ---------------------------------------- БАЗА ДАННЫХ ----------------------------------------
+# PostgreSQL. Данные для подключения лежат в .env
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('DATABASE_NAME'),
+        'USER': os.getenv('DATABASE_USER'),
+        'PASSWORD': os.getenv('DATABASE_PASSWORD'),
+        'HOST': os.getenv('DATABASE_HOST', 'localhost'),
+        'PORT': os.getenv('DATABASE_PORT', '5432'),
+    }
+}
+
+
+# ---------------------------------------- ПАРОЛИ ----------------------------------------
+
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+]
+
+
+# ---------------------------------------- ЯЗЫК И ВРЕМЯ ----------------------------------------
+
+LANGUAGE_CODE = 'ru-ru'
+
+# Часовой пояс клиники: от него зависит, какая запись уже «прошла», а какая ещё впереди
+TIME_ZONE = os.getenv('TIME_ZONE', 'Asia/Tashkent')
+
+USE_I18N = True
+
+USE_TZ = True
+
+
+# ---------------------------------------- СТАТИКА И ФАЙЛЫ ----------------------------------------
+
+STATIC_URL = 'static/'
+
+# Загруженные картинки: фото врачей, альбом, объявления
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# ---------------------------------------- CORS (origin) ----------------------------------------
+# Клиент (HTML + JS) открывается на другом порту, поэтому браузеру нужно
+# разрешение ходить к API. Здесь перечислены адреса, откуда можно делать запросы.
+
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5500',      # Live Server (VS Code) / python -m http.server 5500
+    'http://127.0.0.1:5500',
+    'http://localhost:63342',     # встроенный сервер PyCharm / WebStorm
+    'http://127.0.0.1:63342',
+    'http://localhost:63343',
+    'http://127.0.0.1:63343',
+]
+
+
+# ---------------------------------------- DJANGO REST FRAMEWORK ----------------------------------------
+
+REST_FRAMEWORK = {
+    # Клиент авторизуется JWT-токеном, а в браузерной версии API можно войти через сессию админки
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    # По умолчанию всё закрыто. Каждый view сам открывает то, что можно смотреть всем
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    # Пагинация по умолчанию для всех списков
+    'DEFAULT_PAGINATION_CLASS': 'core.paginators.StandardResultsSetPagination',
+    # Время отдаём в виде 09:30 вместо 09:30:00
+    'TIME_FORMAT': '%H:%M',
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+}
+
+
+# ---------------------------------------- НАСТРОЙКИ ЗАПИСИ НА ПРИЁМ ----------------------------------------
+
+APPOINTMENT_SLOT_MINUTES = 30        # длительность одного приёма
+APPOINTMENT_DAYS_AHEAD = 60          # на сколько дней вперёд можно записаться
+CLINIC_WORKING_DAYS = [0, 1, 2, 3, 4, 5]  # пн - сб (0 = понедельник, 6 = воскресенье)

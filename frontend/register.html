@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — Клиника «Здоровье»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+
+<main class="container page">
+    <form class="form-card form-medium" id="register-form" novalidate>
+        <h1>Регистрация пациента</h1>
+        <p class="muted">После регистрации вы сразу попадёте в личный кабинет.</p>
+
+        <div class="form-row">
+            <div class="field">
+                <label for="last_name">Фамилия *</label>
+                <input id="last_name" name="last_name" required>
+            </div>
+            <div class="field">
+                <label for="first_name">Имя *</label>
+                <input id="first_name" name="first_name" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="field">
+                <label for="username">Логин *</label>
+                <input id="username" name="username" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="field">
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" placeholder="+7 700 000 00 00">
+            </div>
+            <div class="field">
+                <label for="birth_date">Дата рождения</label>
+                <input id="birth_date" name="birth_date" type="date">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="field">
+                <label for="password">Пароль *</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required>
+                <small class="field-hint">Не меньше 8 символов, не только цифры</small>
+            </div>
+            <div class="field">
+                <label for="password2">Повторите пароль *</label>
+                <input id="password2" name="password2" type="password" autocomplete="new-password" required>
+            </div>
+        </div>
+
+        <button class="btn btn-block" type="submit">Зарегистрироваться</button>
+        <p class="form-footer">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+    </form>
+</main>
+
+<footer id="footer"></footer>
+
+<!-- type="module" позволяет использовать import/export между файлами -->
+<script type="module" src="js/pages/register.js"></script>
+</body>
+</html>

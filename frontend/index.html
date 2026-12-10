@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — Клиника «Здоровье»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>Забота о здоровье всей семьи</h1>
+            <p>Опытные врачи, современное оборудование и онлайн-запись без очередей.
+               Выберите врача, удобное время и опишите, что вас беспокоит.</p>
+            <div class="hero-actions">
+                <a class="btn" href="booking.html">Записаться на приём</a>
+                <a class="btn btn-outline" href="doctors.html">Наши врачи</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container page">
+        <div class="info-strip">
+            <div class="info-item"><strong>Пн–Сб, 8:00 – 20:00</strong><span>Без перерыва на обед</span></div>
+            <div class="info-item"><strong id="doctors-count">Врачи клиники</strong><span>Терапевты, стоматологи, кардиологи и другие</span></div>
+            <div class="info-item"><strong>Онлайн-запись</strong><span>Перенос и отмена — в личном кабинете</span></div>
+        </div>
+
+        <section class="section">
+            <div class="section-header"><h2>Объявления</h2></div>
+            <div class="grid" id="news"><p class="loading">Загрузка…</p></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><h2>События в клинике</h2><a href="events.html">Все события →</a></div>
+            <div class="grid" id="events"><p class="loading">Загрузка…</p></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><h2>Акции</h2><a href="promotions.html">Все акции →</a></div>
+            <div class="grid" id="promos"><p class="loading">Загрузка…</p></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><h2>Наши врачи</h2><a href="doctors.html">Все врачи →</a></div>
+            <div class="grid" id="doctors"><p class="loading">Загрузка…</p></div>
+        </section>
+    </div>
+</main>
+
+<footer id="footer"></footer>
+
+<!-- type="module" позволяет использовать import/export между файлами -->
+<script type="module" src="js/pages/home.js"></script>
+</body>
+</html>
