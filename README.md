@@ -3,8 +3,8 @@
 Курсовая работа по Django REST Framework.
 Проект состоит из двух частей:
 
-- **backend** — REST API на Django + DRF: пациенты, врачи, записи на приём, оценки, доска объявлений, альбом. База данных PostgreSQL, авторизация по JWT-токенам, админ-панель с несколькими ролями администраторов.
-- **frontend** — клиент на HTML + JavaScript (без фреймворков), который работает с API через `fetch`.
+- **drf_test_coursework** — REST API на Django + DRF: пациенты, врачи, записи на приём, оценки, доска объявлений, альбом. База данных PostgreSQL, авторизация по JWT-токенам, админ-панель с несколькими ролями администраторов.
+- **client** — клиент на HTML + JavaScript (без фреймворков), который работает с API через `fetch`.
 
 ## Возможности
 
@@ -38,7 +38,7 @@
 
 ```
 clinic_coursework/
-├── backend/
+├── drf_test_coursework/
 │   ├── clinic/            # настройки и главный роутинг проекта
 │   ├── core/              # общие permissions, пагинация, команды create_roles и seed_demo
 │   ├── accounts/          # регистрация, личный кабинет, список пациентов
@@ -48,7 +48,7 @@ clinic_coursework/
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── .env.example       # пример файла с настройками
-└── frontend/
+└── client/
     ├── *.html             # страницы сайта
     ├── css/style.css      # стили (спокойная палитра без ярких цветов)
     └── js/
@@ -71,17 +71,17 @@ clinic_coursework/
 psql -U postgres -c "CREATE DATABASE clinic_db;"
 ```
 
-### 2. Backend
+### 2. API (drf_test_coursework)
 
 ```powershell
-cd backend
+cd drf_test_coursework
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
 ```
 
-Откройте `backend/.env` и впишите пароль от PostgreSQL. Затем:
+Откройте `drf_test_coursework/.env` и впишите пароль от PostgreSQL. Затем:
 
 ```powershell
 python manage.py migrate
@@ -95,13 +95,13 @@ python manage.py runserver
 API: http://127.0.0.1:8000/api/ — список всех адресов.
 Админ-панель: http://127.0.0.1:8000/admin/ (адрес меняется в `.env`, параметр `SECRET_ADMIN_URL`).
 
-### 3. Frontend
+### 3. Клиент (client)
 
 Клиент использует ES-модули, поэтому его нужно открывать через локальный сервер, а не двойным кликом по файлу.
 Во втором терминале:
 
 ```powershell
-cd frontend
+cd client
 python -m http.server 5500
 ```
 
@@ -110,7 +110,7 @@ python -m http.server 5500
 ### 4. Тесты
 
 ```powershell
-cd backend
+cd drf_test_coursework
 python manage.py test
 ```
 

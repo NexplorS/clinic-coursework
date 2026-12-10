@@ -1,6 +1,6 @@
 /**
  * Кнопки страниц под списком.
- * Сервер отдаёт total_pages и current_page (см. core/paginators.py на backend).
+ * Сервер отдаёт total_pages и current_page (см. drf_test_coursework/core/paginators.py).
  *
  * renderPagination(container, data, page => loadDoctors(page))
  */
