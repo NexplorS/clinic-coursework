@@ -2,7 +2,7 @@
  * Личный кабинет пациента.
  *  - предстоящие приёмы: перенести (booking.html?edit=) или отменить (DELETE)
  *  - история посещений: поставить оценку (POST) или изменить её (PATCH)
- *  - мои данные: изменить профиль (PUT /api/auth/me/)
+ *  - мои данные: изменить профиль (PUT /api/v1/auth/me/)
  */
 import { api } from '../api.js';
 import { loadCurrentUser } from '../auth.js';
@@ -11,6 +11,7 @@ import { renderHeader } from '../components/header.js';
 import { initPage, redirectToLogin } from '../components/layout.js';
 import { showMessage } from '../components/notify.js';
 import { renderPagination } from '../components/pagination.js';
+import { t } from '../i18n.js';
 import { clearFormErrors, escapeHtml, showFormErrors } from '../utils.js';
 
 const pageReady = initPage({ auth: true });
@@ -48,7 +49,7 @@ document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', (
 
 function fillProfile(user) {
     document.getElementById('greeting').textContent =
-        `Здравствуйте, ${user.first_name || user.username}! Здесь ваши записи и история посещений.`;
+        t('Здравствуйте, {name}! Здесь ваши записи и история посещений.', { name: user.first_name || user.username });
 
     for (const field of ['last_name', 'first_name', 'username', 'email', 'phone', 'birth_date']) {
         profileForm[field].value = user[field] ?? '';
@@ -56,10 +57,10 @@ function fillProfile(user) {
 
     // сотрудникам показываем их роль
     if (user.is_staff) {
-        const roles = user.groups.length ? user.groups.join(', ') : 'суперпользователь';
+        const roles = user.groups.length ? user.groups.join(', ') : t('суперпользователь');
         const box = document.getElementById('role-box');
-        box.innerHTML = `<strong>Вы вошли как сотрудник клиники.</strong> Роль: ${escapeHtml(roles)}.
-            Пациентов, врачей, объявления и альбом можно редактировать в админ-панели Django.`;
+        box.innerHTML = `<strong>${t('Вы вошли как сотрудник клиники.')}</strong> ${t('Роль')}: ${escapeHtml(roles)}.
+            ${t('Пациентов, врачей, объявления и альбом можно редактировать в админ-панели Django.')}`;
         box.classList.remove('hidden');
     }
 }
@@ -82,7 +83,7 @@ profileForm.addEventListener('submit', async event => {
         const user = await loadCurrentUser();  // обновляем кэш, чтобы имя в шапке поменялось
         fillProfile(user);
         renderHeader();
-        showMessage('Данные сохранены', 'success');
+        showMessage(t('Данные сохранены'), 'success');
     } catch (error) {
         if (error.status === 401) return redirectToLogin();
         showFormErrors(profileForm, error);
@@ -97,7 +98,7 @@ async function loadUpcoming(page = upcomingPage) {
         const data = await api.get(`/appointments/upcoming/?page=${page}`);
         upcomingList.innerHTML = data.results.length
             ? data.results.map(appointmentCard).join('')
-            : '<div class="empty">У вас нет предстоящих приёмов. <a href="booking.html">Записаться</a></div>';
+            : `<div class="empty">${t('У вас нет предстоящих приёмов.')} <a href="booking.html">${t('Записаться')}</a></div>`;
         renderPagination(document.getElementById('upcoming-pagination'), data, loadUpcoming);
     } catch (error) {
         handleError(error);
@@ -109,12 +110,12 @@ upcomingList.addEventListener('click', async event => {
     const button = event.target.closest('[data-cancel]');
     if (!button) return;
 
-    if (!confirm('Отменить запись? Время освободится для других пациентов.')) return;
+    if (!confirm(t('Отменить запись? Время освободится для других пациентов.'))) return;
 
     button.disabled = true;
     try {
         await api.delete(`/appointments/${button.dataset.cancel}/`);
-        showMessage('Запись отменена', 'success');
+        showMessage(t('Запись отменена'), 'success');
         // если на странице была последняя запись - переходим на предыдущую страницу
         const isLastOnPage = upcomingList.querySelectorAll('.appointment').length === 1;
         loadUpcoming(isLastOnPage && upcomingPage > 1 ? upcomingPage - 1 : upcomingPage);
@@ -133,7 +134,7 @@ async function loadHistory(page = historyPage) {
         historyItems = data.results;
         historyList.innerHTML = historyItems.length
             ? historyItems.map(appointmentCard).join('')
-            : '<div class="empty">Здесь появятся приёмы, на которых вы уже были.</div>';
+            : `<div class="empty">${t('Здесь появятся приёмы, на которых вы уже были.')}</div>`;
         renderPagination(document.getElementById('history-pagination'), data, loadHistory);
     } catch (error) {
         handleError(error);
@@ -174,7 +175,7 @@ historyList.addEventListener('submit', async event => {
 
     const rating = Number(form.rating.value);
     if (!rating) {
-        showMessage('Выберите оценку от 1 до 5 звёзд', 'error');
+        showMessage(t('Выберите оценку от 1 до 5 звёзд'), 'error');
         return;
     }
 
@@ -182,10 +183,10 @@ historyList.addEventListener('submit', async event => {
     try {
         if (form.dataset.reviewId) {
             await api.patch(`/reviews/${form.dataset.reviewId}/`, body);
-            showMessage('Оценка изменена', 'success');
+            showMessage(t('Оценка изменена'), 'success');
         } else {
             await api.post(`/appointments/${form.dataset.appointment}/review/`, body);
-            showMessage('Спасибо за оценку!', 'success');
+            showMessage(t('Спасибо за оценку!'), 'success');
         }
         loadHistory();
     } catch (error) {

@@ -2,6 +2,8 @@
  * Модальное окно (используется для фото альбома и отзывов о враче).
  * openModal('<h2>Заголовок</h2>...')  - закрывается крестиком, кликом по фону или Esc.
  */
+import { t } from '../i18n.js';
+
 let overlay = null;
 
 function onKeyDown(event) {
@@ -15,7 +17,7 @@ export function openModal(html) {
     overlay.className = 'modal-overlay';
     overlay.innerHTML = `
         <div class="modal" role="dialog" aria-modal="true">
-            <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+            <button class="modal-close" type="button" aria-label="${t('Закрыть')}">×</button>
             <div class="modal-content">${html}</div>
         </div>`;
 

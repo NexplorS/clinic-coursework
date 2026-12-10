@@ -1,6 +1,7 @@
 /**
  * Небольшие вспомогательные функции, которые нужны на разных страницах.
  */
+import { getDateLocale, getLanguage } from './i18n.js';
 
 /**
  * Экранирование текста перед вставкой в innerHTML.
@@ -15,17 +16,29 @@ export function escapeHtml(text) {
         .replaceAll("'", '&#39;');
 }
 
-/** '2026-12-15' -> '15 декабря 2026' */
+// Узбекские названия месяцев и дней недели задаём сами:
+// во многих браузерах нет узбекских данных для toLocaleDateString, и дата выглядит как «M12 18».
+const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun',
+    'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const UZ_WEEKDAYS = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];  // с воскресенья, как getDay()
+
+/** '2026-12-15' -> '15 декабря 2026' / '15-dekabr, 2026' / '15 December 2026' */
 export function formatDate(isoDate) {
     if (!isoDate) return '';
     const date = new Date(isoDate + 'T00:00:00');
-    return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    if (getLanguage() === 'uz') {
+        return `${date.getDate()}-${UZ_MONTHS[date.getMonth()]}, ${date.getFullYear()}`;
+    }
+    return date.toLocaleDateString(getDateLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-/** '2026-12-15' -> 'пн, 15 декабря' */
+/** '2026-12-15' -> 'вт, 15 декабря' / 'Se, 15-dekabr' / 'Tue, 15 December' */
 export function formatDateShort(isoDate) {
     const date = new Date(isoDate + 'T00:00:00');
-    return date.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+    if (getLanguage() === 'uz') {
+        return `${UZ_WEEKDAYS[date.getDay()]}, ${date.getDate()}-${UZ_MONTHS[date.getMonth()]}`;
+    }
+    return date.toLocaleDateString(getDateLocale(), { weekday: 'short', day: 'numeric', month: 'long' });
 }
 
 /** Дата в формате YYYY-MM-DD (для <input type="date">) по местному времени */
@@ -44,15 +57,6 @@ export function getParam(name) {
 export function starsHtml(rating) {
     const full = Math.round(rating || 0);
     return `<span class="stars">${'★'.repeat(full)}<span class="stars-empty">${'★'.repeat(5 - full)}</span></span>`;
-}
-
-/** Склонение слов: plural(3, 'отзыв', 'отзыва', 'отзывов') -> 'отзыва' */
-export function plural(n, one, few, many) {
-    const mod10 = n % 10;
-    const mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return one;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
-    return many;
 }
 
 /**

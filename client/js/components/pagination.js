@@ -4,6 +4,8 @@
  *
  * renderPagination(container, data, page => loadDoctors(page))
  */
+import { t } from '../i18n.js';
+
 export function renderPagination(container, data, onPageChange) {
     container.innerHTML = '';
     if (!data || data.total_pages <= 1) return;
@@ -25,11 +27,11 @@ export function renderPagination(container, data, onPageChange) {
         wrapper.appendChild(button);
     };
 
-    addButton('← Назад', current - 1, { disabled: current === 1 });
+    addButton(`← ${t('Назад')}`, current - 1, { disabled: current === 1 });
     for (let page = 1; page <= total; page++) {
         addButton(String(page), page, { disabled: page === current, isCurrent: page === current });
     }
-    addButton('Вперёд →', current + 1, { disabled: current === total });
+    addButton(`${t('Вперёд')} →`, current + 1, { disabled: current === total });
 
     container.appendChild(wrapper);
 }

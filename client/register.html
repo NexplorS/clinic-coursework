@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Регистрация — Клиника «Здоровье»</title>
+    <title>Регистрация</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,22 +11,22 @@
 
 <main class="container page">
     <form class="form-card form-medium" id="register-form" novalidate>
-        <h1>Регистрация пациента</h1>
-        <p class="muted">После регистрации вы сразу попадёте в личный кабинет.</p>
+        <h1 data-i18n>Регистрация пациента</h1>
+        <p class="muted" data-i18n>После регистрации вы сразу попадёте в личный кабинет.</p>
 
         <div class="form-row">
             <div class="field">
-                <label for="last_name">Фамилия *</label>
+                <label for="last_name"><span data-i18n>Фамилия</span> *</label>
                 <input id="last_name" name="last_name" required>
             </div>
             <div class="field">
-                <label for="first_name">Имя *</label>
+                <label for="first_name"><span data-i18n>Имя</span> *</label>
                 <input id="first_name" name="first_name" required>
             </div>
         </div>
         <div class="form-row">
             <div class="field">
-                <label for="username">Логин *</label>
+                <label for="username"><span data-i18n>Логин</span> *</label>
                 <input id="username" name="username" autocomplete="username" required>
             </div>
             <div class="field">
@@ -36,28 +36,28 @@
         </div>
         <div class="form-row">
             <div class="field">
-                <label for="phone">Телефон</label>
+                <label for="phone" data-i18n>Телефон</label>
                 <input id="phone" name="phone" type="tel" placeholder="+7 700 000 00 00">
             </div>
             <div class="field">
-                <label for="birth_date">Дата рождения</label>
+                <label for="birth_date" data-i18n>Дата рождения</label>
                 <input id="birth_date" name="birth_date" type="date">
             </div>
         </div>
         <div class="form-row">
             <div class="field">
-                <label for="password">Пароль *</label>
+                <label for="password"><span data-i18n>Пароль</span> *</label>
                 <input id="password" name="password" type="password" autocomplete="new-password" required>
-                <small class="field-hint">Не меньше 8 символов, не только цифры</small>
+                <small class="field-hint" data-i18n>Не меньше 8 символов, не только цифры</small>
             </div>
             <div class="field">
-                <label for="password2">Повторите пароль *</label>
+                <label for="password2"><span data-i18n>Повторите пароль</span> *</label>
                 <input id="password2" name="password2" type="password" autocomplete="new-password" required>
             </div>
         </div>
 
-        <button class="btn btn-block" type="submit">Зарегистрироваться</button>
-        <p class="form-footer">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+        <button class="btn btn-block" type="submit" data-i18n>Зарегистрироваться</button>
+        <p class="form-footer"><span data-i18n>Уже есть аккаунт?</span> <a href="login.html" data-i18n>Войти</a></p>
     </form>
 </main>
 

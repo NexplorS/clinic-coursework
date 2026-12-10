@@ -1,15 +1,16 @@
 /**
  * Запись на приём и перенос записи.
  *
- * booking.html             - новая запись              (POST  /api/appointments/)
+ * booking.html             - новая запись              (POST  /api/v1/appointments/)
  * booking.html?doctor=3    - новая запись к врачу №3
- * booking.html?edit=15     - перенос записи №15        (PATCH /api/appointments/15/)
+ * booking.html?edit=15     - перенос записи №15        (PATCH /api/v1/appointments/15/)
  *
  * Порядок: выбрать врача -> выбрать дату -> сервер отдаёт свободное время -> выбрать время -> причина.
  */
 import { api } from '../api.js';
 import { initPage, redirectToLogin } from '../components/layout.js';
 import { setFlash } from '../components/notify.js';
+import { t } from '../i18n.js';
 import { clearFormErrors, escapeHtml, getParam, showFormErrors, toIsoDate } from '../utils.js';
 
 const DAYS_AHEAD = 60;  // как APPOINTMENT_DAYS_AHEAD в настройках Django
@@ -47,7 +48,7 @@ async function loadDoctors() {
         (groups[doctor.specialty_name] ??= []).push(doctor);
     }
 
-    doctorSelect.innerHTML = '<option value="">— выберите врача —</option>' +
+    doctorSelect.innerHTML = `<option value="">— ${t('выберите врача')} —</option>` +
         Object.entries(groups).map(([specialty, list]) => `
             <optgroup label="${escapeHtml(specialty)}">
                 ${list.map(d => `<option value="${d.id}">${escapeHtml(d.full_name)}</option>`).join('')}
@@ -66,21 +67,21 @@ function showDoctorPreview() {
             ${doctor.photo ? `<img src="${escapeHtml(doctor.photo)}" alt="">` : ''}
             <div>
                 <strong>${escapeHtml(doctor.full_name)}</strong><br>
-                <span class="muted">${escapeHtml(doctor.specialty_name)} · кабинет ${escapeHtml(doctor.cabinet || '—')}
-                · приём ${doctor.work_start}–${doctor.work_end}</span>
+                <span class="muted">${escapeHtml(doctor.specialty_name)} · ${t('кабинет')} ${escapeHtml(doctor.cabinet || '—')}
+                · ${t('приём')} ${doctor.work_start}–${doctor.work_end}</span>
             </div>
         </div>`;
 }
 
-/** Свободное время врача на выбранную дату (GET /api/doctors/{id}/free-slots/?date=) */
+/** Свободное время врача на выбранную дату (GET /api/v1/doctors/{id}/free-slots/?date=) */
 async function loadSlots() {
     timeInput.value = '';
     if (!doctorSelect.value || !dateInput.value) {
-        slotsBox.innerHTML = '<p class="muted">Сначала выберите врача и дату</p>';
+        slotsBox.innerHTML = `<p class="muted">${t('Сначала выберите врача и дату')}</p>`;
         return;
     }
 
-    slotsBox.innerHTML = '<p class="loading">Ищем свободное время…</p>';
+    slotsBox.innerHTML = `<p class="loading">${t('Ищем свободное время…')}</p>`;
     try {
         const data = await api.get(`/doctors/${doctorSelect.value}/free-slots/?date=${dateInput.value}`);
         const slots = data.slots;
@@ -94,9 +95,10 @@ async function loadSlots() {
 
         if (!slots.length) {
             const day = new Date(dateInput.value + 'T00:00:00').getDay();
-            slotsBox.innerHTML = day === 0
-                ? '<p class="muted">В воскресенье клиника не работает. Выберите другой день.</p>'
-                : '<p class="muted">На этот день свободного времени нет. Выберите другой день.</p>';
+            const text = day === 0
+                ? t('В воскресенье клиника не работает. Выберите другой день.')
+                : t('На этот день свободного времени нет. Выберите другой день.');
+            slotsBox.innerHTML = `<p class="muted">${text}</p>`;
             return;
         }
 
@@ -123,15 +125,15 @@ function selectSlot(time) {
 async function loadAppointmentForEdit() {
     editing = await api.get(`/appointments/${editId}/`);
     if (editing.is_past) {
-        setFlash('Прошедший приём перенести нельзя.', 'error');
+        setFlash(t('Прошедший приём перенести нельзя.'), 'error');
         window.location.href = 'cabinet.html';
         return;
     }
 
-    document.getElementById('booking-title').textContent = 'Перенос записи';
+    document.getElementById('booking-title').textContent = t('Перенос записи');
     document.getElementById('booking-subtitle').textContent =
-        'Выберите новое время или другого врача. Старое время освободится автоматически.';
-    submitButton.textContent = 'Сохранить изменения';
+        t('Выберите новое время или другого врача. Старое время освободится автоматически.');
+    submitButton.textContent = t('Сохранить изменения');
 
     doctorSelect.value = editing.doctor;
     dateInput.value = editing.date;
@@ -152,10 +154,10 @@ form.addEventListener('submit', async event => {
 
     // проверяем на клиенте, чтобы не гонять лишний запрос
     const errors = {};
-    if (!data.doctor) errors.doctor = ['Выберите врача.'];
-    if (!data.date) errors.date = ['Выберите дату.'];
-    if (!data.time) errors.time = ['Выберите время приёма.'];
-    if (!data.reason) errors.reason = ['Напишите причину посещения.'];
+    if (!data.doctor) errors.doctor = [t('Выберите врача.')];
+    if (!data.date) errors.date = [t('Выберите дату.')];
+    if (!data.time) errors.time = [t('Выберите время приёма.')];
+    if (!data.reason) errors.reason = [t('Напишите причину посещения.')];
     if (Object.keys(errors).length) {
         showFormErrors(form, { data: errors });
         return;
@@ -165,10 +167,10 @@ form.addEventListener('submit', async event => {
     try {
         if (editing) {
             await api.patch(`/appointments/${editing.id}/`, data);
-            setFlash('Запись перенесена.');
+            setFlash(t('Запись перенесена.'));
         } else {
             await api.post('/appointments/', data);
-            setFlash('Вы записаны на приём! Запись появилась в личном кабинете.');
+            setFlash(t('Вы записаны на приём! Запись появилась в личном кабинете.'));
         }
         window.location.href = 'cabinet.html';
     } catch (error) {

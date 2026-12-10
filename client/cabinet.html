@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Личный кабинет — Клиника «Здоровье»</title>
+    <title>Личный кабинет</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,50 +11,50 @@
 
 <main class="container page">
     <div class="page-header">
-        <h1>Личный кабинет</h1>
-        <p id="greeting">Загрузка…</p>
+        <h1 data-i18n>Личный кабинет</h1>
+        <p id="greeting" data-i18n>Загрузка…</p>
     </div>
 
     <!-- блок виден только сотрудникам клиники -->
     <div class="role-box hidden" id="role-box"></div>
 
     <div class="tabs">
-        <button class="tab active" type="button" data-tab="upcoming">Предстоящие приёмы</button>
-        <button class="tab" type="button" data-tab="history">История посещений</button>
-        <button class="tab" type="button" data-tab="profile">Мои данные</button>
+        <button class="tab active" type="button" data-tab="upcoming" data-i18n>Предстоящие приёмы</button>
+        <button class="tab" type="button" data-tab="history" data-i18n>История посещений</button>
+        <button class="tab" type="button" data-tab="profile" data-i18n>Мои данные</button>
     </div>
 
     <section data-panel="upcoming">
         <div class="section-header">
-            <h2>Предстоящие приёмы</h2>
-            <a class="btn btn-small" href="booking.html">+ Новая запись</a>
+            <h2 data-i18n>Предстоящие приёмы</h2>
+            <a class="btn btn-small" href="booking.html" data-i18n>+ Новая запись</a>
         </div>
         <div class="list" id="upcoming-list"></div>
         <div id="upcoming-pagination"></div>
     </section>
 
     <section data-panel="history" class="hidden">
-        <h2>История посещений</h2>
+        <h2 data-i18n>История посещений</h2>
         <div class="list" id="history-list"></div>
         <div id="history-pagination"></div>
     </section>
 
     <section data-panel="profile" class="hidden">
         <form class="form-card form-wide" id="profile-form" novalidate>
-            <h2>Мои данные</h2>
+            <h2 data-i18n>Мои данные</h2>
             <div class="form-row">
                 <div class="field">
-                    <label for="last_name">Фамилия</label>
+                    <label for="last_name" data-i18n>Фамилия</label>
                     <input id="last_name" name="last_name">
                 </div>
                 <div class="field">
-                    <label for="first_name">Имя</label>
+                    <label for="first_name" data-i18n>Имя</label>
                     <input id="first_name" name="first_name">
                 </div>
             </div>
             <div class="form-row">
                 <div class="field">
-                    <label for="username">Логин</label>
+                    <label for="username" data-i18n>Логин</label>
                     <input id="username" name="username" disabled>
                 </div>
                 <div class="field">
@@ -64,15 +64,15 @@
             </div>
             <div class="form-row">
                 <div class="field">
-                    <label for="phone">Телефон</label>
+                    <label for="phone" data-i18n>Телефон</label>
                     <input id="phone" name="phone" type="tel">
                 </div>
                 <div class="field">
-                    <label for="birth_date">Дата рождения</label>
+                    <label for="birth_date" data-i18n>Дата рождения</label>
                     <input id="birth_date" name="birth_date" type="date">
                 </div>
             </div>
-            <button class="btn" type="submit">Сохранить</button>
+            <button class="btn" type="submit" data-i18n>Сохранить</button>
         </form>
     </section>
 </main>

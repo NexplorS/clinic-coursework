@@ -4,6 +4,7 @@
 import { isLoggedIn, login } from '../auth.js';
 import { initPage } from '../components/layout.js';
 import { setFlash } from '../components/notify.js';
+import { t } from '../i18n.js';
 import { clearFormErrors, getParam, showFormErrors } from '../utils.js';
 
 /** Куда перейти после входа. Разрешаем только наши страницы, чтобы нельзя было подсунуть чужой сайт. */
@@ -27,7 +28,7 @@ form.addEventListener('submit', async event => {
     const username = form.username.value.trim();
     const password = form.password.value;
     if (!username || !password) {
-        showFormErrors(form, { data: { detail: 'Введите логин и пароль.' } });
+        showFormErrors(form, { data: { detail: t('Введите логин и пароль.') } });
         return;
     }
 
@@ -35,7 +36,7 @@ form.addEventListener('submit', async event => {
     button.disabled = true;
     try {
         const user = await login(username, password);
-        setFlash(`Здравствуйте, ${user.first_name || user.username}!`);
+        setFlash(t('Здравствуйте, {name}!', { name: user.first_name || user.username }));
         window.location.href = nextPage();
     } catch (error) {
         showFormErrors(form, error);

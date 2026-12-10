@@ -4,23 +4,24 @@ from django.contrib.auth.models import User
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class Appointment(models.Model):
     """Запись пациента на приём к врачу."""
     patient = models.ForeignKey(User, on_delete=models.CASCADE, related_name='appointments',
-                                verbose_name='Пациент')
+                                verbose_name=_('Пациент'))
     # PROTECT - врача с историей приёмов нельзя удалить (можно только сделать неактивным)
     doctor = models.ForeignKey('doctors.Doctor', on_delete=models.PROTECT, related_name='appointments',
-                               verbose_name='Врач')
-    date = models.DateField('Дата приёма')
-    time = models.TimeField('Время приёма')
-    reason = models.TextField('Причина посещения', max_length=500)
-    created_at = models.DateTimeField('Создана', auto_now_add=True)
+                               verbose_name=_('Врач'))
+    date = models.DateField(_('Дата приёма'))
+    time = models.TimeField(_('Время приёма'))
+    reason = models.TextField(_('Причина посещения'), max_length=500)
+    created_at = models.DateTimeField(_('Создана'), auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Запись на приём'
-        verbose_name_plural = 'Записи на приём'
+        verbose_name = _('Запись на приём')
+        verbose_name_plural = _('Записи на приём')
         ordering = ['-date', '-time']
         # к одному врачу на одно и то же время может быть только одна запись
         constraints = [
@@ -49,17 +50,17 @@ class Appointment(models.Model):
 class Review(models.Model):
     """Оценка (отзыв) пациента за прошедший приём."""
     appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE, related_name='review',
-                                       verbose_name='Запись')
+                                       verbose_name=_('Запись'))
     rating = models.PositiveSmallIntegerField(
-        'Оценка',
+        _('Оценка'),
         validators=[MinValueValidator(1), MaxValueValidator(5)],
     )
-    comment = models.TextField('Комментарий', blank=True)
-    created_at = models.DateTimeField('Дата отзыва', auto_now_add=True)
+    comment = models.TextField(_('Комментарий'), blank=True)
+    created_at = models.DateTimeField(_('Дата отзыва'), auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Оценка за приём'
-        verbose_name_plural = 'Оценки за приём'
+        verbose_name = _('Оценка за приём')
+        verbose_name_plural = _('Оценки за приём')
         ordering = ['-created_at']
 
     def __str__(self):

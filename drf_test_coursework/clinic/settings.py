@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework',
     'rest_framework_simplejwt',
+    'django_filters',
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -59,6 +60,8 @@ MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',  # должен стоять как можно выше
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # выбирает язык ответа: по адресу (/uz/admin/) или по заголовку Accept-Language от клиента
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -71,7 +74,8 @@ ROOT_URLCONF = 'clinic.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        # своя версия шаблона админки - с переключателем языка RU / UZ / EN
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -111,14 +115,26 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# ---------------------------------------- ЯЗЫК И ВРЕМЯ ----------------------------------------
+# ---------------------------------------- ЯЗЫКИ (МУЛЬТИЯЗЫЧНОСТЬ) ----------------------------------------
+# Тексты в коде пишем по-русски внутри _('...'), а переводы лежат в папке locale/:
+#   locale/uz/LC_MESSAGES/django.po  - узбекский
+#   locale/en/LC_MESSAGES/django.po  - английский
+# Клиент отправляет заголовок Accept-Language: uz - и API отвечает на узбекском.
 
-LANGUAGE_CODE = 'ru-ru'
+LANGUAGE_CODE = 'ru'
+
+LANGUAGES = [
+    ('ru', 'Русский'),
+    ('uz', 'Oʻzbekcha'),
+    ('en', 'English'),
+]
+
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
+USE_I18N = True
 
 # Часовой пояс клиники: от него зависит, какая запись уже «прошла», а какая ещё впереди
 TIME_ZONE = os.getenv('TIME_ZONE', 'Asia/Tashkent')
-
-USE_I18N = True
 
 USE_TZ = True
 
@@ -160,6 +176,12 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+    # Фильтры: ?specialty=1 (DjangoFilterBackend), ?search=Иванов (SearchFilter), ?ordering=-experience
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ],
     # Пагинация по умолчанию для всех списков
     'DEFAULT_PAGINATION_CLASS': 'core.paginators.StandardResultsSetPagination',
     # Время отдаём в виде 09:30 вместо 09:30:00
@@ -167,8 +189,8 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ACCESS_TOKEN_LIFETIME': timedelta(hours=2),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
 }
 
 

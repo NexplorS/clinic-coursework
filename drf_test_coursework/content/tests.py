@@ -20,7 +20,7 @@ class AnnouncementTests(APITestCase):
         cls.registrar = make_staff('registrar', 'Регистратура')
 
     def test_filter_by_kind(self):
-        response = self.client.get('/api/announcements/', {'kind': 'promo'})
+        response = self.client.get('/api/v1/announcements/', {'kind': 'promo'})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         # черновик посетителям не показываем
         self.assertEqual([a['title'] for a in response.data['results']], ['Скидка 20%'])
@@ -28,19 +28,19 @@ class AnnouncementTests(APITestCase):
     def test_who_can_create(self):
         data = {'title': 'Новая акция', 'text': 'Текст', 'kind': 'promo'}
 
-        self.assertEqual(self.client.post('/api/announcements/', data).status_code,
+        self.assertEqual(self.client.post('/api/v1/announcements/', data).status_code,
                          status.HTTP_401_UNAUTHORIZED)
 
         self.client.force_authenticate(self.patient)
-        self.assertEqual(self.client.post('/api/announcements/', data).status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(self.client.post('/api/v1/announcements/', data).status_code, status.HTTP_403_FORBIDDEN)
 
         self.client.force_authenticate(self.registrar)
-        self.assertEqual(self.client.post('/api/announcements/', data).status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(self.client.post('/api/v1/announcements/', data).status_code, status.HTTP_403_FORBIDDEN)
 
         self.client.force_authenticate(self.content_manager)
-        self.assertEqual(self.client.post('/api/announcements/', data).status_code, status.HTTP_201_CREATED)
+        self.assertEqual(self.client.post('/api/v1/announcements/', data).status_code, status.HTTP_201_CREATED)
 
     def test_content_manager_sees_drafts(self):
         self.client.force_authenticate(self.content_manager)
-        response = self.client.get('/api/announcements/', {'kind': 'promo'})
+        response = self.client.get('/api/v1/announcements/', {'kind': 'promo'})
         self.assertEqual(response.data['count'], 2)
