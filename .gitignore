@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Секреты и локальные данные (на GitHub не загружаем)
+.env
+*.sqlite3
+backend/media/
+
+# Редакторы и система
+.idea/
+.vscode/
+.DS_Store

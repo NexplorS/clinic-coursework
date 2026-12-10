@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Клиника «Здоровье»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+
+<main class="container page">
+    <form class="form-card form-narrow" id="login-form" novalidate>
+        <h1>Вход</h1>
+        <p class="muted">Войдите, чтобы записаться на приём и открыть личный кабинет.</p>
+
+        <div class="field">
+            <label for="username">Логин</label>
+            <input id="username" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <button class="btn btn-block" type="submit">Войти</button>
+        <p class="form-footer">Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a></p>
+    </form>
+</main>
+
+<footer id="footer"></footer>
+
+<!-- type="module" позволяет использовать import/export между файлами -->
+<script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

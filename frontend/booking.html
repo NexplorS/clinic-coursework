@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на приём — Клиника «Здоровье»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="header"></header>
+
+<main class="container page">
+    <div class="page-header">
+        <h1 id="booking-title">Запись на приём</h1>
+        <p id="booking-subtitle">Выберите врача, дату и свободное время.</p>
+    </div>
+
+    <form class="form-card form-wide" id="booking-form" novalidate>
+        <div class="field">
+            <label for="doctor">Врач</label>
+            <select id="doctor" name="doctor" required>
+                <option value="">Загрузка списка врачей…</option>
+            </select>
+        </div>
+
+        <div id="doctor-preview"></div>
+
+        <div class="field">
+            <label for="date">Дата приёма</label>
+            <input type="date" id="date" name="date" required>
+            <small class="field-hint">Клиника принимает с понедельника по субботу</small>
+        </div>
+
+        <div class="field">
+            <label>Свободное время</label>
+            <div class="slots" id="slots"><p class="muted">Сначала выберите врача и дату</p></div>
+            <input type="hidden" name="time" id="time">
+        </div>
+
+        <div class="field">
+            <label for="reason">Причина посещения</label>
+            <textarea id="reason" name="reason" maxlength="500" required
+                      placeholder="Коротко опишите, что вас беспокоит"></textarea>
+        </div>
+
+        <button class="btn" type="submit" id="submit-btn">Записаться</button>
+        <a class="btn btn-outline" href="cabinet.html">Отмена</a>
+    </form>
+</main>
+
+<footer id="footer"></footer>
+
+<!-- type="module" позволяет использовать import/export между файлами -->
+<script type="module" src="js/pages/booking.js"></script>
+</body>
+</html>
