@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { initPage } from '../components/layout.js';
 import { openModal } from '../components/modal.js';
 import { renderPagination } from '../components/pagination.js';
+import { t } from '../i18n.js';
 import { escapeHtml } from '../utils.js';
 
 initPage();
@@ -14,7 +15,7 @@ const pagination = document.getElementById('pagination');
 let photos = [];  // фото текущей страницы - нужны, чтобы открыть выбранное в окне
 
 async function loadAlbum(page = 1) {
-    grid.innerHTML = '<p class="loading">Загрузка…</p>';
+    grid.innerHTML = `<p class="loading">${t('Загрузка…')}</p>`;
     try {
         const data = await api.get(`/album/?page=${page}`);
         photos = data.results;
@@ -25,7 +26,7 @@ async function loadAlbum(page = 1) {
                     <img src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.title)}" loading="lazy">
                     <span>${escapeHtml(photo.title)}</span>
                 </button>`).join('')
-            : '<div class="empty">В альбоме пока нет фотографий</div>';
+            : `<div class="empty">${t('В альбоме пока нет фотографий')}</div>`;
 
         renderPagination(pagination, data, loadAlbum);
     } catch (error) {

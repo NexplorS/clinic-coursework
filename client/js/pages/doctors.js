@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { doctorCard, enableReviewLinks } from '../components/doctorCard.js';
 import { initPage } from '../components/layout.js';
 import { renderPagination } from '../components/pagination.js';
+import { t } from '../i18n.js';
 import { escapeHtml } from '../utils.js';
 
 initPage();
@@ -28,12 +29,12 @@ async function loadDoctors(page = 1) {
     if (searchInput.value.trim()) params.set('search', searchInput.value.trim());
     if (specialtySelect.value) params.set('specialty', specialtySelect.value);
 
-    list.innerHTML = '<p class="loading">Загрузка…</p>';
+    list.innerHTML = `<p class="loading">${t('Загрузка…')}</p>`;
     try {
         const data = await api.get(`/doctors/?${params}`);
         list.innerHTML = data.results.length
             ? data.results.map(doctor => doctorCard(doctor)).join('')
-            : '<div class="empty">Врачи не найдены. Попробуйте изменить поиск.</div>';
+            : `<div class="empty">${t('Врачи не найдены. Попробуйте изменить поиск.')}</div>`;
         renderPagination(pagination, data, loadDoctors);
     } catch (error) {
         list.innerHTML = `<div class="alert alert-error">${escapeHtml(error.message)}</div>`;

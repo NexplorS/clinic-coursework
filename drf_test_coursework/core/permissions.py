@@ -6,6 +6,7 @@
 API проверяет те же самые права, что и админка, поэтому у каждого
 администратора одинаковый уровень доступа и там, и там.
 """
+from django.utils.translation import gettext_lazy as _
 from rest_framework import permissions
 
 
@@ -41,7 +42,7 @@ class IsOwnerOrStaff(permissions.BasePermission):
 
     У модели должно быть свойство owner - пользователь, которому принадлежит объект.
     """
-    message = 'Это не ваша запись или у вас нет прав на это действие.'
+    message = _('Это не ваша запись или у вас нет прав на это действие.')
 
     # какое право нужно сотруднику для каждого метода
     staff_actions = {

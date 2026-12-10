@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% load i18n %}
+{% comment %}
+    Шапка админ-панели. Отличие от стандартной - выбор языка RU / UZ / EN.
+    Форма отправляется на встроенный view set_language (как в проекте AutoSalon),
+    он запоминает язык и перекидывает на тот же адрес: /ru/admin/ -> /uz/admin/
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    .language-switch { margin: 0 0 0 16px; display: inline-flex; align-items: center; }
+    .language-switch select {
+        padding: 2px 6px;
+        border: 1px solid var(--header-link-color);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--header-link-color);
+        cursor: pointer;
+    }
+    .language-switch option { color: #333; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></div>
+
+{% get_current_language as CURRENT_LANGUAGE %}
+{% get_available_languages as AVAILABLE_LANGUAGES %}
+<form action="{% url 'set_language' %}" method="post" class="language-switch">
+    {% csrf_token %}
+    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+    <select name="language" onchange="this.form.submit()" aria-label="{% translate 'Язык' %}">
+        {% for code, name in AVAILABLE_LANGUAGES %}
+            <option value="{{ code }}"{% if code == CURRENT_LANGUAGE %} selected{% endif %}>{{ code|upper }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if user.is_anonymous %}
+    {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1,6 +1,7 @@
 from datetime import date
 
-from django.db.models import Avg, Count, ProtectedError, Q
+from django.db.models import Avg, Count, ProtectedError
+from django.utils.translation import gettext_lazy as _
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, DjangoModelPermissionsOrAnonReadOnly
@@ -14,6 +15,8 @@ from .models import Doctor, Specialty
 from .serializers import DoctorSerializer, SpecialtySerializer
 
 
+# ---------------------------------------- СПЕЦИАЛЬНОСТИ ----------------------------------------
+
 class SpecialtyViewSet(viewsets.ModelViewSet):
     """
     Специальности врачей.
@@ -23,22 +26,32 @@ class SpecialtyViewSet(viewsets.ModelViewSet):
     serializer_class = SpecialtySerializer
     permission_classes = [DjangoModelPermissionsOrAnonReadOnly]
     pagination_class = None  # специальностей немного - отдаём списком для <select>
+    search_fields = ['name']
 
+
+# ---------------------------------------- ВРАЧИ ----------------------------------------
 
 class DoctorViewSet(viewsets.ModelViewSet):
     """
     Врачи клиники.
-    GET    /api/doctors/                       - список (фильтры: ?specialty=1  ?search=Иванов)
-    GET    /api/doctors/{id}/                  - один врач
-    POST / PUT / PATCH / DELETE                - только сотрудники с правами на модель Doctor
-    GET    /api/doctors/{id}/free-slots/?date= - свободное время для записи
-    GET    /api/doctors/{id}/reviews/          - оценки и отзывы о враче
-    GET    /api/doctors/{id}/appointments/     - история приёмов врача (для администратора)
+    GET    /api/v1/doctors/                       - список
+           ?specialty=1                           - врачи одной специальности (DjangoFilterBackend)
+           ?search=Иванов                         - поиск по ФИО и специальности (SearchFilter)
+           ?ordering=-rating                      - сортировка: -rating, -experience, last_name (OrderingFilter)
+    GET    /api/v1/doctors/{id}/                  - один врач
+    POST / PUT / PATCH / DELETE                   - только сотрудники с правами на модель Doctor
+    GET    /api/v1/doctors/{id}/free-slots/?date= - свободное время для записи
+    GET    /api/v1/doctors/{id}/reviews/          - оценки и отзывы о враче
+    GET    /api/v1/doctors/{id}/appointments/     - история приёмов врача (для администратора)
     """
     serializer_class = DoctorSerializer
     permission_classes = [DjangoModelPermissionsOrAnonReadOnly]
+    filterset_fields = ['specialty']
+    search_fields = ['last_name', 'first_name', 'middle_name', 'specialty__name']
+    ordering_fields = ['last_name', 'experience', 'rating']
 
     def get_queryset(self):
+        # средняя оценка и количество отзывов считаются одним запросом
         queryset = (Doctor.objects
                     .select_related('specialty')
                     .annotate(rating=Avg('appointments__review__rating'),
@@ -48,18 +61,6 @@ class DoctorViewSet(viewsets.ModelViewSet):
         # пациенты видят только тех врачей, которые сейчас ведут приём
         if not user_can(self.request.user, 'doctors.change_doctor'):
             queryset = queryset.filter(is_active=True)
-
-        specialty = self.request.query_params.get('specialty')
-        if specialty:
-            queryset = queryset.filter(specialty_id=specialty)
-
-        search = self.request.query_params.get('search')
-        if search:
-            queryset = queryset.filter(
-                Q(last_name__icontains=search) |
-                Q(first_name__icontains=search) |
-                Q(specialty__name__icontains=search)
-            )
         return queryset
 
     def destroy(self, request, *args, **kwargs):
@@ -68,18 +69,18 @@ class DoctorViewSet(viewsets.ModelViewSet):
             return super().destroy(request, *args, **kwargs)
         except ProtectedError:
             return Response(
-                {'detail': 'У врача есть записи пациентов. Снимите галочку «Ведёт приём» вместо удаления.'},
+                {'detail': _('У врача есть записи пациентов. Снимите галочку «Ведёт приём» вместо удаления.')},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
     @action(detail=True, methods=['get'], url_path='free-slots', permission_classes=[AllowAny])
     def free_slots(self, request, pk=None):
-        """Свободное время врача на выбранную дату. Пример: /api/doctors/1/free-slots/?date=2026-12-15"""
+        """Свободное время врача на выбранную дату. Пример: /api/v1/doctors/1/free-slots/?date=2026-12-15"""
         doctor = self.get_object()
         try:
             day = date.fromisoformat(request.query_params.get('date', ''))
         except ValueError:
-            return Response({'detail': 'Укажите дату в формате ГГГГ-ММ-ДД, например ?date=2026-12-15'},
+            return Response({'detail': _('Укажите дату в формате ГГГГ-ММ-ДД, например ?date=2026-12-15')},
                             status=status.HTTP_400_BAD_REQUEST)
 
         slots = get_free_slots(doctor, day)
@@ -105,7 +106,7 @@ class DoctorViewSet(viewsets.ModelViewSet):
     def appointments(self, request, pk=None):
         """История приёмов врача. Доступно только сотрудникам с правом просмотра записей."""
         if not user_can(request.user, 'appointments.view_appointment'):
-            return Response({'detail': 'Недостаточно прав.'}, status=status.HTTP_403_FORBIDDEN)
+            return Response({'detail': _('Недостаточно прав.')}, status=status.HTTP_403_FORBIDDEN)
 
         doctor = self.get_object()
         queryset = (Appointment.objects

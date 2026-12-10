@@ -1,6 +1,7 @@
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .models import PatientProfile
@@ -9,7 +10,7 @@ from .models import PatientProfile
 class RegisterSerializer(serializers.ModelSerializer):
     """Регистрация нового пациента: создаёт User и сразу его профиль."""
     password = serializers.CharField(write_only=True, min_length=8)
-    password2 = serializers.CharField(write_only=True, label='Повтор пароля')
+    password2 = serializers.CharField(write_only=True, label=_('Повтор пароля'))
     phone = serializers.CharField(max_length=20, required=False, allow_blank=True)
     birth_date = serializers.DateField(required=False, allow_null=True)
 
@@ -24,7 +25,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if attrs['password'] != attrs['password2']:
-            raise serializers.ValidationError({'password2': 'Пароли не совпадают.'})
+            raise serializers.ValidationError({'password2': _('Пароли не совпадают.')})
 
         # стандартные проверки Django: пароль не слишком простой, не похож на логин и т.д.
         temp_user = User(username=attrs.get('username'), email=attrs.get('email', ''),

@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 
 from .models import Appointment, Review
 
@@ -22,15 +23,15 @@ class AppointmentAdmin(admin.ModelAdmin):
     list_select_related = ['doctor', 'patient', 'review']
     inlines = [ReviewInline]
 
-    @admin.display(description='Пациент', ordering='patient__last_name')
+    @admin.display(description=_('Пациент'), ordering='patient__last_name')
     def patient_name(self, obj):
         return obj.patient.get_full_name() or obj.patient.username
 
-    @admin.display(description='Причина')
+    @admin.display(description=_('Причина'))
     def short_reason(self, obj):
         return obj.reason if len(obj.reason) <= 50 else obj.reason[:50] + '…'
 
-    @admin.display(description='Оценка')
+    @admin.display(description=_('Оценка'))
     def rating(self, obj):
         review = getattr(obj, 'review', None)
         return f'{review.rating}/5' if review else '—'
@@ -45,14 +46,14 @@ class ReviewAdmin(admin.ModelAdmin):
     list_select_related = ['appointment__doctor', 'appointment__patient']
     readonly_fields = ['appointment', 'created_at']
 
-    @admin.display(description='Врач', ordering='appointment__doctor__last_name')
+    @admin.display(description=_('Врач'), ordering='appointment__doctor__last_name')
     def doctor(self, obj):
         return obj.appointment.doctor.full_name
 
-    @admin.display(description='Пациент')
+    @admin.display(description=_('Пациент'))
     def patient(self, obj):
         return obj.appointment.patient.get_full_name() or obj.appointment.patient.username
 
-    @admin.display(description='Дата приёма', ordering='appointment__date')
+    @admin.display(description=_('Дата приёма'), ordering='appointment__date')
     def appointment_date(self, obj):
         return obj.appointment.date

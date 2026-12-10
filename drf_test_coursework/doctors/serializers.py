@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .models import Doctor, Specialty
@@ -28,7 +29,7 @@ class DoctorSerializer(serializers.ModelSerializer):
         start = attrs.get('work_start', getattr(self.instance, 'work_start', None))
         end = attrs.get('work_end', getattr(self.instance, 'work_end', None))
         if start and end and start >= end:
-            raise serializers.ValidationError({'work_end': 'Конец приёма должен быть позже начала.'})
+            raise serializers.ValidationError({'work_end': _('Конец приёма должен быть позже начала.')})
         return attrs
 
     def to_representation(self, instance):

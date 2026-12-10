@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class PatientProfile(models.Model):
@@ -9,13 +10,13 @@ class PatientProfile(models.Model):
     а здесь лежат дополнительные данные пациента.
     """
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile',
-                                verbose_name='Пользователь')
-    phone = models.CharField('Телефон', max_length=20, blank=True)
-    birth_date = models.DateField('Дата рождения', null=True, blank=True)
+                                verbose_name=_('Пользователь'))
+    phone = models.CharField(_('Телефон'), max_length=20, blank=True)
+    birth_date = models.DateField(_('Дата рождения'), null=True, blank=True)
 
     class Meta:
-        verbose_name = 'Пациент'
-        verbose_name_plural = 'Пациенты'
+        verbose_name = _('Пациент')
+        verbose_name_plural = _('Пациенты')
         ordering = ['user__last_name', 'user__first_name']
 
     def __str__(self):

@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.db.models import Avg, Count
 from django.urls import reverse
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 
 from .models import Doctor, Specialty
 
@@ -14,7 +15,7 @@ class SpecialtyAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(doctors_total=Count('doctors'))
 
-    @admin.display(description='Врачей', ordering='doctors_total')
+    @admin.display(description=_('Врачей'), ordering='doctors_total')
     def doctors_count(self, obj):
         return obj.doctors_total
 
@@ -30,9 +31,9 @@ class DoctorAdmin(admin.ModelAdmin):
     list_select_related = ['specialty']
     readonly_fields = ['photo_preview']
     fieldsets = [
-        ('Врач', {'fields': ['last_name', 'first_name', 'middle_name', 'specialty', 'experience',
+        (_('Врач'), {'fields': ['last_name', 'first_name', 'middle_name', 'specialty', 'experience',
                              'description', 'photo', 'photo_preview']}),
-        ('Приём', {'fields': ['cabinet', 'work_start', 'work_end', 'is_active']}),
+        (_('Приём'), {'fields': ['cabinet', 'work_start', 'work_end', 'is_active']}),
     ]
 
     def get_queryset(self, request):
@@ -41,27 +42,27 @@ class DoctorAdmin(admin.ModelAdmin):
             reviews_total=Count('appointments__review'),
         )
 
-    @admin.display(description='ФИО', ordering='last_name')
+    @admin.display(description=_('ФИО'), ordering='last_name')
     def full_name(self, obj):
         return obj.full_name
 
-    @admin.display(description='Часы приёма')
+    @admin.display(description=_('Часы приёма'))
     def work_hours(self, obj):
         return f'{obj.work_start:%H:%M}–{obj.work_end:%H:%M}'
 
-    @admin.display(description='Оценка', ordering='rating')
+    @admin.display(description=_('Оценка'), ordering='rating')
     def average_rating(self, obj):
         if obj.rating is None:
             return '—'
         return f'{obj.rating:.1f} ({obj.reviews_total})'
 
-    @admin.display(description='История приёмов')
+    @admin.display(description=_('История приёмов'))
     def appointments_link(self, obj):
         url = reverse('admin:appointments_appointment_changelist') + f'?doctor__id__exact={obj.id}'
-        return format_html('<a href="{}">Открыть</a>', url)
+        return format_html('<a href="{}">{}</a>', url, _('Открыть'))
 
-    @admin.display(description='Превью')
+    @admin.display(description=_('Превью'))
     def photo_preview(self, obj):
         if obj.photo:
             return format_html('<img src="{}" style="max-height: 150px; border-radius: 6px;">', obj.photo.url)
-        return 'Фото не загружено'
+        return _('Фото не загружено')

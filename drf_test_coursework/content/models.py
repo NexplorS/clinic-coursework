@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Announcement(models.Model):
@@ -10,27 +11,28 @@ class Announcement(models.Model):
     KIND_NEWS = 'news'
     KIND_EVENT = 'event'
     KIND_PROMO = 'promo'
+    # название вида переводится: «Акция» / «Aksiya» / «Promotion»
     KIND_CHOICES = [
-        (KIND_NEWS, 'Объявление'),
-        (KIND_EVENT, 'Событие'),
-        (KIND_PROMO, 'Акция'),
+        (KIND_NEWS, _('Объявление')),
+        (KIND_EVENT, _('Событие')),
+        (KIND_PROMO, _('Акция')),
     ]
 
-    title = models.CharField('Заголовок', max_length=150)
-    text = models.TextField('Текст')
-    kind = models.CharField('Вид', max_length=10, choices=KIND_CHOICES, default=KIND_NEWS)
-    image = models.ImageField('Картинка', upload_to='announcements/', blank=True, null=True)
+    title = models.CharField(_('Заголовок'), max_length=150)
+    text = models.TextField(_('Текст'))
+    kind = models.CharField(_('Вид'), max_length=10, choices=KIND_CHOICES, default=KIND_NEWS)
+    image = models.ImageField(_('Картинка'), upload_to='announcements/', blank=True, null=True)
     # для события - дата проведения, для акции - дата начала
-    date = models.DateField('Дата события / начало акции', null=True, blank=True)
+    date = models.DateField(_('Дата события / начало акции'), null=True, blank=True)
     # только для акций
-    end_date = models.DateField('Акция действует до', null=True, blank=True)
+    end_date = models.DateField(_('Акция действует до'), null=True, blank=True)
     # снятое с публикации объявление видят только администраторы
-    is_published = models.BooleanField('Опубликовано', default=True)
-    created_at = models.DateTimeField('Создано', auto_now_add=True)
+    is_published = models.BooleanField(_('Опубликовано'), default=True)
+    created_at = models.DateTimeField(_('Создано'), auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Объявление'
-        verbose_name_plural = 'Доска объявлений'
+        verbose_name = _('Объявление')
+        verbose_name_plural = _('Доска объявлений')
         ordering = ['-created_at']
 
     def __str__(self):
@@ -39,14 +41,14 @@ class Announcement(models.Model):
 
 class AlbumPhoto(models.Model):
     """Фотография в альбоме клиники."""
-    title = models.CharField('Название', max_length=150)
-    description = models.TextField('Описание', blank=True)
-    image = models.ImageField('Фото', upload_to='album/')
-    created_at = models.DateTimeField('Добавлено', auto_now_add=True)
+    title = models.CharField(_('Название'), max_length=150)
+    description = models.TextField(_('Описание'), blank=True)
+    image = models.ImageField(_('Фото'), upload_to='album/')
+    created_at = models.DateTimeField(_('Добавлено'), auto_now_add=True)
 
     class Meta:
-        verbose_name = 'Фото'
-        verbose_name_plural = 'Альбом клиники'
+        verbose_name = _('Фото')
+        verbose_name_plural = _('Альбом клиники')
         ordering = ['-created_at']
 
     def __str__(self):

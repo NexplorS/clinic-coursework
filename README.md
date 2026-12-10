@@ -6,6 +6,8 @@
 - **drf_test_coursework** — REST API на Django + DRF: пациенты, врачи, записи на приём, оценки, доска объявлений, альбом. База данных PostgreSQL, авторизация по JWT-токенам, админ-панель с несколькими ролями администраторов.
 - **client** — клиент на HTML + JavaScript (без фреймворков), который работает с API через `fetch`.
 
+Сайт, API и админка работают на трёх языках: русский, узбекский и английский.
+
 ## Возможности
 
 **Пациент**
@@ -25,14 +27,16 @@
 - редактирование списка врачей, доски объявлений (объявления, события, акции) и альбома клиники.
 
 **Клиент (сайт)**: домашняя страница, регистрация и вход, личный кабинет, врачи, запись на приём, события, акции, альбом.
+В шапке сайта — выбор языка (RU / UZ / EN) и переключатель светлой и тёмной темы.
 
 ## Технологии
 
 | Часть | Что используется |
 |---|---|
-| Backend | Python 3, Django 6, Django REST Framework, Simple JWT, django-cors-headers, Pillow |
+| Backend | Python 3, Django 6, Django REST Framework, Simple JWT, django-filter, django-cors-headers, Pillow |
 | База данных | PostgreSQL (psycopg) |
 | Frontend | HTML, CSS, JavaScript (ES-модули, `fetch`) |
+| Мультиязычность | Django i18n (`LocaleMiddleware`, `.po`/`.mo`), свои словари в клиенте |
 
 ## Структура проекта
 
@@ -40,11 +44,14 @@
 clinic_coursework/
 ├── drf_test_coursework/
 │   ├── clinic/            # настройки и главный роутинг проекта
-│   ├── core/              # общие permissions, пагинация, команды create_roles и seed_demo
+│   ├── core/              # стартовая страница API, общие permissions, пагинация,
+│   │                      # команды create_roles, seed_demo и compile_po
 │   ├── accounts/          # регистрация, личный кабинет, список пациентов
 │   ├── doctors/           # специальности и врачи, свободное время, отзывы о враче
-│   ├── appointments/      # записи на приём, история, оценки за приём
+│   ├── appointments/      # записи на приём, история, оценки за приём, filters.py
 │   ├── content/           # доска объявлений (события, акции) и альбом
+│   ├── locale/            # переводы: ru, uz, en (django.po и скомпилированный django.mo)
+│   ├── templates/admin/   # шапка админки с выбором языка
 │   ├── manage.py
 │   ├── requirements.txt
 │   └── .env.example       # пример файла с настройками
@@ -53,11 +60,13 @@ clinic_coursework/
     ├── css/style.css      # стили (спокойная палитра без ярких цветов)
     └── js/
         ├── config.js      # адрес API
-        ├── api.js         # подключение к API: fetch, JWT, обновление токена, ошибки
+        ├── i18n.js        # мультиязычность: выбор языка, функция t(), перевод страницы
+        ├── locale/        # словари uz.js и en.js (ключ - русский текст)
+        ├── api.js         # подключение к API: fetch, JWT, обновление токена, язык, ошибки
         ├── auth.js        # регистрация, вход, выход
         ├── tokens.js      # хранение токенов
         ├── utils.js       # общие функции (даты, экранирование, ошибки форм)
-        ├── components/    # шапка, подвал, карточки, пагинация, модальное окно, уведомления
+        ├── components/    # шапка, подвал, карточки, пагинация, модальное окно, уведомления, тема
         └── pages/         # скрипт для каждой страницы
 ```
 
@@ -92,8 +101,9 @@ python manage.py runserver
 `seed_demo` создаёт роли администраторов, демо-аккаунты, врачей, записи, оценки, объявления и фото альбома.
 Без демо-данных можно только создать роли (`python manage.py create_roles`) и суперпользователя (`python manage.py createsuperuser`).
 
-API: http://127.0.0.1:8000/api/ — список всех адресов.
-Админ-панель: http://127.0.0.1:8000/admin/ (адрес меняется в `.env`, параметр `SECRET_ADMIN_URL`).
+API: http://127.0.0.1:8000/api/v1/ — список всех адресов.
+Админ-панель: http://127.0.0.1:8000/admin/ — перекидывает на `/ru/admin/`, `/uz/admin/` или `/en/admin/`
+(адрес `admin` меняется в `.env`, параметр `SECRET_ADMIN_URL`).
 
 ### 3. Клиент (client)
 
@@ -114,7 +124,8 @@ cd drf_test_coursework
 python manage.py test
 ```
 
-29 автотестов проверяют регистрацию, JWT, права ролей, запись на приём, перенос, отмену, историю и оценки.
+36 автотестов проверяют регистрацию, JWT, права ролей, запись на приём, перенос, отмену, историю, оценки,
+фильтры и поиск, а также переводы API и админки на три языка.
 Для тестов пользователь PostgreSQL должен иметь право создавать базы (у `postgres` оно есть).
 
 ## Демо-аккаунты
@@ -134,8 +145,9 @@ python manage.py test
 
 ## API
 
-Все адреса начинаются с `http://127.0.0.1:8000/api/`.
+Все адреса начинаются с `http://127.0.0.1:8000/api/v1/`.
 Для закрытых адресов нужен заголовок `Authorization: Bearer <access-токен>`.
+Язык ответа (сообщения об ошибках, названия полей) выбирается заголовком `Accept-Language: ru | uz | en`.
 
 ### Авторизация и кабинет
 
@@ -151,7 +163,7 @@ python manage.py test
 | Метод | Адрес | Доступ | Описание |
 |---|---|---|---|
 | GET | `specialties/` | все | специальности |
-| GET | `doctors/?specialty=1&search=Орлова&page=2` | все | список врачей с оценкой |
+| GET | `doctors/?specialty=1&search=Орлова&ordering=-rating` | все | список врачей с оценкой |
 | GET | `doctors/{id}/` | все | один врач |
 | POST / PUT / PATCH / DELETE | `doctors/`, `doctors/{id}/` | право на модель Doctor | управление врачами |
 | GET | `doctors/{id}/free-slots/?date=2026-12-15` | все | свободное время на дату |
@@ -169,7 +181,7 @@ python manage.py test
 | GET | `appointments/upcoming/` | вошедший | предстоящие приёмы |
 | GET | `appointments/history/` | вошедший | история посещений |
 | POST | `appointments/{id}/review/` | владелец | оценка за прошедший приём: `rating`, `comment` |
-| GET | `reviews/` | вошедший | мои оценки (сотрудник видит все, `?doctor=`) |
+| GET | `reviews/` | вошедший | мои оценки (сотрудник видит все, `?appointment__doctor=`, `?rating=`) |
 | PUT / PATCH / DELETE | `reviews/{id}/` | владелец / сотрудник | изменить или удалить оценку |
 
 ### Пациенты (для администратора)
@@ -198,10 +210,26 @@ python manage.py test
 - перенести или отменить можно только будущий приём;
 - оценить можно только прошедший приём и только один раз.
 
+### Фильтры, поиск и сортировка
+
+Подключены глобально в `REST_FRAMEWORK` (`DjangoFilterBackend`, `SearchFilter`, `OrderingFilter`):
+
+| Адрес | Фильтры | `?search=` | `?ordering=` |
+|---|---|---|---|
+| `specialties/` | — | название | — |
+| `doctors/` | `specialty` | ФИО, специальность | `last_name`, `experience`, `rating` |
+| `appointments/` | `doctor`, `patient`, `date` | причина, фамилия врача или пациента | `date`, `time`, `created_at` |
+| `reviews/` | `appointment__doctor`, `rating` | — | `rating`, `created_at` |
+| `patients/` | — | ФИО, логин, телефон | `user__last_name`, `appointments_count` |
+| `announcements/` | `kind`, `is_published` | заголовок, текст | `created_at`, `date` |
+| `album/` | — | название, описание | — |
+
+Минус перед полем — сортировка по убыванию: `doctors/?ordering=-experience`.
+
 ### Пример: запись на приём через API
 
 ```http
-POST /api/auth/login/
+POST /api/v1/auth/login/
 Content-Type: application/json
 
 {"username": "patient", "password": "clinic12345"}
@@ -210,7 +238,7 @@ Content-Type: application/json
 Ответ: `{"refresh": "...", "access": "..."}`. Дальше:
 
 ```http
-POST /api/appointments/
+POST /api/v1/appointments/
 Authorization: Bearer <access>
 Content-Type: application/json
 
@@ -218,3 +246,39 @@ Content-Type: application/json
 ```
 
 Пагинация во всех списках: `?page=2&page_size=10`. В ответе есть `count`, `total_pages`, `current_page`, `next`, `previous`, `results`.
+
+## Мультиязычность
+
+Три языка: русский (основной), узбекский и английский. Сделано так же, как на уроках: Django i18n.
+
+**API и админка**
+- в `settings.py`: `LocaleMiddleware`, `LANGUAGE_CODE = 'ru'`, `LANGUAGES`, `LOCALE_PATHS`;
+- все тексты в коде (названия полей и моделей, ошибки, права) обёрнуты в `_()` (`gettext_lazy`);
+- переводы лежат в `drf_test_coursework/locale/<язык>/LC_MESSAGES/django.po`; ключ — русский текст;
+- в узбекском переводе Django и DRF не хватает части строк, поэтому они тоже добавлены в `locale/uz`;
+- API выбирает язык по заголовку `Accept-Language`, клиент отправляет его в каждом запросе;
+- админка подключена через `i18n_patterns`: `/ru/admin/`, `/uz/admin/`, `/en/admin/`,
+  в шапке админки есть выбор языка (форма на `set_language`, адрес `/i18n/setlang/`).
+
+После правки `.po` файлы нужно скомпилировать в `.mo`:
+
+```powershell
+python manage.py compile_po
+```
+
+Это своя команда проекта (`core/management/commands/compile_po.py`): стандартная `compilemessages`
+требует программу GNU gettext, которой обычно нет в Windows. Если gettext установлен, можно использовать и её.
+
+**Клиент**
+- `js/i18n.js` — выбранный язык хранится в `localStorage`, функция `t('Русский текст')` возвращает перевод;
+- `js/locale/uz.js` и `js/locale/en.js` — словари, ключ в них — русский текст;
+- в HTML переводимые элементы отмечены атрибутом `data-i18n` (и `data-i18n-placeholder` для подсказок в полях);
+- даты выводятся на выбранном языке.
+
+Данные из базы (ФИО врачей, специальности, тексты объявлений и альбома) хранятся на русском и не переводятся.
+
+## Тема оформления
+
+Кнопка ☾ / ☀ в шапке переключает светлую и тёмную тему (`js/components/theme.js`).
+Выбор сохраняется в `localStorage`. Обе палитры спокойные, без ярких цветов: все цвета заданы
+CSS-переменными в начале `css/style.css`, тёмная тема переопределяет их в `body.dark-theme`.

@@ -4,6 +4,7 @@
 import { register } from '../auth.js';
 import { initPage } from '../components/layout.js';
 import { setFlash } from '../components/notify.js';
+import { t } from '../i18n.js';
 import { clearFormErrors, showFormErrors } from '../utils.js';
 
 initPage();
@@ -20,7 +21,7 @@ form.addEventListener('submit', async event => {
 
     // простая проверка до отправки на сервер
     if (data.password !== data.password2) {
-        showFormErrors(form, { data: { password2: ['Пароли не совпадают.'] } });
+        showFormErrors(form, { data: { password2: [t('Пароли не совпадают.')] } });
         return;
     }
 
@@ -28,7 +29,7 @@ form.addEventListener('submit', async event => {
     button.disabled = true;
     try {
         await register(data);
-        setFlash('Регистрация прошла успешно! Теперь можно записаться на приём.');
+        setFlash(t('Регистрация прошла успешно! Теперь можно записаться на приём.'));
         window.location.href = 'cabinet.html';
     } catch (error) {
         showFormErrors(form, error);

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход — Клиника «Здоровье»</title>
+    <title>Вход</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,20 +11,20 @@
 
 <main class="container page">
     <form class="form-card form-narrow" id="login-form" novalidate>
-        <h1>Вход</h1>
-        <p class="muted">Войдите, чтобы записаться на приём и открыть личный кабинет.</p>
+        <h1 data-i18n>Вход</h1>
+        <p class="muted" data-i18n>Войдите, чтобы записаться на приём и открыть личный кабинет.</p>
 
         <div class="field">
-            <label for="username">Логин</label>
+            <label for="username" data-i18n>Логин</label>
             <input id="username" name="username" autocomplete="username" required>
         </div>
         <div class="field">
-            <label for="password">Пароль</label>
+            <label for="password" data-i18n>Пароль</label>
             <input id="password" name="password" type="password" autocomplete="current-password" required>
         </div>
 
-        <button class="btn btn-block" type="submit">Войти</button>
-        <p class="form-footer">Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a></p>
+        <button class="btn btn-block" type="submit" data-i18n>Войти</button>
+        <p class="form-footer"><span data-i18n>Нет аккаунта?</span> <a href="register.html" data-i18n>Зарегистрируйтесь</a></p>
     </form>
 </main>
 

@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.db.models import Count
 from django.urls import reverse
 from django.utils.html import format_html, format_html_join
+from django.utils.translation import gettext_lazy as _
 
 from .models import PatientProfile
 
@@ -22,30 +23,30 @@ class PatientProfileAdmin(admin.ModelAdmin):
                 .filter(user__is_staff=False)
                 .annotate(appointments_total=Count('user__appointments')))
 
-    @admin.display(description='ФИО', ordering='user__last_name')
+    @admin.display(description=_('ФИО'), ordering='user__last_name')
     def patient_name(self, obj):
         return obj.full_name
 
-    @admin.display(description='Логин', ordering='user__username')
+    @admin.display(description=_('Логин'), ordering='user__username')
     def username(self, obj):
         return obj.user.username
 
-    @admin.display(description='Записей', ordering='appointments_total')
+    @admin.display(description=_('Записей'), ordering='appointments_total')
     def appointments_count(self, obj):
         return obj.appointments_total
 
-    @admin.display(description='История')
+    @admin.display(description=_('История'))
     def appointments_link(self, obj):
         # ссылка на список записей, уже отфильтрованный по этому пациенту
         url = reverse('admin:appointments_appointment_changelist') + f'?patient__id__exact={obj.user_id}'
-        return format_html('<a href="{}">Открыть записи</a>', url)
+        return format_html('<a href="{}">{}</a>', url, _('Открыть записи'))
 
-    @admin.display(description='История посещений')
+    @admin.display(description=_('История посещений'))
     def visit_history(self, obj):
         """Таблица всех приёмов пациента прямо на странице пациента."""
         appointments = obj.user.appointments.select_related('doctor', 'review')
         if not appointments:
-            return 'Записей пока нет'
+            return _('Записей пока нет')
 
         rows = format_html_join(
             '', '<tr><td>{} {}</td><td>{}</td><td>{}</td><td>{}</td></tr>',
@@ -56,6 +57,7 @@ class PatientProfileAdmin(admin.ModelAdmin):
             ),
         )
         return format_html(
-            '<table><thead><tr><th>Дата</th><th>Врач</th><th>Причина</th><th>Оценка</th></tr></thead>'
-            '<tbody>{}</tbody></table>', rows,
+            '<table><thead><tr><th>{}</th><th>{}</th><th>{}</th><th>{}</th></tr></thead>'
+            '<tbody>{}</tbody></table>',
+            _('Дата'), _('Врач'), _('Причина'), _('Оценка'), rows,
         )

@@ -1,11 +1,14 @@
 /**
  * Общая подготовка каждой страницы:
- * шапка, подвал, сообщение с прошлой страницы и проверка входа.
+ * тема, перевод текста страницы, шапка, подвал, сообщение с прошлой страницы и проверка входа.
  */
 import { isLoggedIn } from '../auth.js';
+import { CLINIC_NAME } from '../config.js';
+import { t, translatePage } from '../i18n.js';
 import { renderFooter } from './footer.js';
 import { renderHeader } from './header.js';
 import { showFlash } from './notify.js';
+import { applySavedTheme } from './theme.js';
 
 /**
  * @param {object} options
@@ -16,6 +19,11 @@ export function initPage({ auth = false } = {}) {
         redirectToLogin();
         return false;
     }
+
+    applySavedTheme();
+    translatePage();
+    // в <title> страницы лежит только её название: «Врачи» -> «Врачи — Клиника «Здоровье»»
+    document.title = `${t(document.title)} — ${t(CLINIC_NAME)}`;
 
     renderHeader();
     renderFooter();

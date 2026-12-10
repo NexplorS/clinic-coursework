@@ -1,6 +1,7 @@
 /**
  * Карточка записи с доски объявлений: событие, акция или объявление.
  */
+import { t } from '../i18n.js';
 import { escapeHtml, formatDate } from '../utils.js';
 
 /** Строка с датами - зависит от вида записи */
@@ -9,13 +10,16 @@ function dateLine(post) {
         return `📅 ${formatDate(post.date)}`;
     }
     if (post.kind === 'promo') {
-        if (post.date && post.end_date) return `Действует с ${formatDate(post.date)} по ${formatDate(post.end_date)}`;
-        if (post.end_date) return `Действует до ${formatDate(post.end_date)}`;
+        if (post.date && post.end_date) {
+            return t('Действует с {start} по {end}', { start: formatDate(post.date), end: formatDate(post.end_date) });
+        }
+        if (post.end_date) return t('Действует до {end}', { end: formatDate(post.end_date) });
     }
     // у обычных объявлений показываем дату публикации
     return formatDate(post.created_at.slice(0, 10));
 }
 
+/** kind_display («Акция» / «Aksiya» / «Promotion») уже переведён сервером по заголовку Accept-Language */
 export function postCard(post) {
     return `
         <article class="card">

@@ -1,31 +1,36 @@
-from rest_framework.decorators import api_view, permission_classes
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.reverse import reverse
+from rest_framework.views import APIView
 
 
-@api_view(['GET'])
-@permission_classes([AllowAny])
-def api_root(request):
+class ApiRootView(APIView):
     """
-    Корень API: список основных адресов.
-    Удобно открыть http://127.0.0.1:8000/api/ в браузере и пройтись по ссылкам.
+    GET /api/v1/ - стартовая страница API: ссылки на все разделы.
+    Язык ответа выбирается заголовком Accept-Language: ru, uz или en.
     """
-    def url(name):
-        return reverse(name, request=request)
+    permission_classes = [AllowAny]
 
-    return Response({
-        'Регистрация': url('register'),
-        'Вход (JWT)': url('token_obtain_pair'),
-        'Обновить токен': url('token_refresh'),
-        'Личный кабинет': url('me'),
-        'Специальности': url('specialty-list'),
-        'Врачи': url('doctor-list'),
-        'Записи на приём': url('appointment-list'),
-        'Предстоящие приёмы': url('appointment-upcoming'),
-        'История посещений': url('appointment-history'),
-        'Оценки': url('review-list'),
-        'Пациенты (для админа)': url('patient-list'),
-        'Доска объявлений': url('announcement-list'),
-        'Альбом': url('album-list'),
-    })
+    def get(self, request):
+        def link(name):
+            return reverse(name, request=request)
+
+        return Response({
+            'message': _('API клиники «Здоровье»'),
+            'language': get_language(),
+            'auth': {
+                'register': link('register'),
+                'login': link('token_obtain_pair'),
+                'refresh': link('token_refresh'),
+                'me': link('me'),
+            },
+            'specialties': link('specialty-list'),
+            'doctors': link('doctor-list'),
+            'appointments': link('appointment-list'),
+            'reviews': link('review-list'),
+            'patients': link('patient-list'),
+            'announcements': link('announcement-list'),
+            'album': link('album-list'),
+        })

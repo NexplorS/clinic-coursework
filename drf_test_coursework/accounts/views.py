@@ -1,4 +1,4 @@
-from django.db.models import Count, Q
+from django.db.models import Count
 from rest_framework import generics, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -14,8 +14,8 @@ from .serializers import MeSerializer, PatientSerializer, RegisterSerializer
 
 class RegisterView(generics.CreateAPIView):
     """
-    POST /api/auth/register/ - регистрация пациента.
-    Доступно без авторизации. После регистрации клиент получает токены через /api/auth/login/
+    POST /api/v1/auth/register/ - регистрация пациента.
+    Доступно без авторизации. После регистрации клиент получает токены через /api/v1/auth/login/
     """
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
@@ -24,9 +24,9 @@ class RegisterView(generics.CreateAPIView):
 class MeView(generics.RetrieveUpdateAPIView):
     """
     Личный кабинет текущего пользователя.
-    GET   /api/auth/me/ - мои данные
-    PUT   /api/auth/me/ - изменить все данные
-    PATCH /api/auth/me/ - изменить часть данных
+    GET   /api/v1/auth/me/ - мои данные
+    PUT   /api/v1/auth/me/ - изменить все данные
+    PATCH /api/v1/auth/me/ - изменить часть данных
     """
     serializer_class = MeSerializer
     permission_classes = [IsAuthenticated]
@@ -42,30 +42,25 @@ class MeView(generics.RetrieveUpdateAPIView):
 class PatientViewSet(viewsets.ReadOnlyModelViewSet):
     """
     Список пациентов клиники - только для сотрудников с правом accounts.view_patientprofile.
-    GET /api/patients/                    - все пациенты (поиск: ?search=Иванов)
-    GET /api/patients/{id}/               - один пациент
-    GET /api/patients/{id}/appointments/  - история посещений пациента
+    GET /api/v1/patients/                    - все пациенты
+        ?search=Иванов                       - поиск по фамилии, имени, логину, телефону
+        ?ordering=-appointments_count        - сортировка (по фамилии или числу записей)
+    GET /api/v1/patients/{id}/               - один пациент
+    GET /api/v1/patients/{id}/appointments/  - история посещений пациента
     """
     serializer_class = PatientSerializer
     permission_classes = [StaffModelPermissions]
+    # фильтры подключены в settings.py (DEFAULT_FILTER_BACKENDS), здесь только поля
+    search_fields = ['user__last_name', 'user__first_name', 'user__username', 'phone']
+    ordering_fields = ['user__last_name', 'appointments_count']
 
     def get_queryset(self):
         # сотрудники клиники - не пациенты, их в списке не показываем
-        queryset = (PatientProfile.objects
-                    .filter(user__is_staff=False)
-                    .select_related('user')
-                    .annotate(appointments_count=Count('user__appointments'))
-                    .order_by('user__last_name', 'user__first_name'))
-
-        search = self.request.query_params.get('search')
-        if search:
-            queryset = queryset.filter(
-                Q(user__last_name__icontains=search) |
-                Q(user__first_name__icontains=search) |
-                Q(user__username__icontains=search) |
-                Q(phone__icontains=search)
-            )
-        return queryset
+        return (PatientProfile.objects
+                .filter(user__is_staff=False)
+                .select_related('user')
+                .annotate(appointments_count=Count('user__appointments'))
+                .order_by('user__last_name', 'user__first_name'))
 
     @action(detail=True, methods=['get'])
     def appointments(self, request, pk=None):

@@ -1,10 +1,11 @@
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .models import AlbumPhoto, Announcement
 
 
 class AnnouncementSerializer(serializers.ModelSerializer):
-    # русское название вида: «Событие», «Акция», «Объявление»
+    # название вида на языке запроса: «Акция» / «Aksiya» / «Promotion»
     kind_display = serializers.CharField(source='get_kind_display', read_only=True)
 
     class Meta:
@@ -17,7 +18,7 @@ class AnnouncementSerializer(serializers.ModelSerializer):
         start = attrs.get('date', getattr(self.instance, 'date', None))
         end = attrs.get('end_date', getattr(self.instance, 'end_date', None))
         if start and end and end < start:
-            raise serializers.ValidationError({'end_date': 'Дата окончания не может быть раньше даты начала.'})
+            raise serializers.ValidationError({'end_date': _('Дата окончания не может быть раньше даты начала.')})
         return attrs
 
 

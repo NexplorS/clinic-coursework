@@ -1,0 +1,389 @@
+# Перевод курсовой «Клиника» на английский язык.
+# Русский текст в коде - это msgid, перевод пишется в msgstr.
+# После правки файла выполнить: python manage.py compile_po
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: clinic_coursework\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+# ---------------------------------------- ТЕКСТЫ ПРОЕКТА ----------------------------------------
+
+#: accounts/admin.py:26 doctors/admin.py:45
+msgid "ФИО"
+msgstr "Full name"
+
+#: accounts/admin.py:30
+msgid "Логин"
+msgstr "Username"
+
+#: accounts/admin.py:34
+msgid "Записей"
+msgstr "Appointments"
+
+#: accounts/admin.py:42
+msgid "Открыть записи"
+msgstr "Open appointments"
+
+#: accounts/admin.py:38
+msgid "История"
+msgstr "History"
+
+#: accounts/admin.py:49
+msgid "Записей пока нет"
+msgstr "No appointments yet"
+
+#: accounts/admin.py:62
+msgid "Дата"
+msgstr "Date"
+
+#: accounts/admin.py:62 appointments/admin.py:49 appointments/models.py:16 doctors/admin.py:34 doctors/models.py:43
+msgid "Врач"
+msgstr "Doctor"
+
+#: accounts/admin.py:62 appointments/admin.py:30
+msgid "Причина"
+msgstr "Reason"
+
+#: accounts/admin.py:62 appointments/admin.py:34 appointments/models.py:55 doctors/admin.py:53
+msgid "Оценка"
+msgstr "Rating"
+
+#: accounts/admin.py:44
+msgid "История посещений"
+msgstr "Visit history"
+
+#: accounts/apps.py:7 accounts/models.py:19
+msgid "Пациенты"
+msgstr "Patients"
+
+#: accounts/models.py:14
+msgid "Телефон"
+msgstr "Phone"
+
+#: accounts/models.py:15
+msgid "Дата рождения"
+msgstr "Date of birth"
+
+#: accounts/models.py:18 appointments/admin.py:26 appointments/admin.py:53 appointments/models.py:13
+msgid "Пациент"
+msgstr "Patient"
+
+#: accounts/models.py:13
+msgid "Пользователь"
+msgstr "User"
+
+#: accounts/serializers.py:13
+msgid "Повтор пароля"
+msgstr "Repeat password"
+
+#: accounts/serializers.py:28
+msgid "Пароли не совпадают."
+msgstr "Passwords do not match."
+
+#: appointments/admin.py:57 appointments/filters.py:17 appointments/models.py:17
+msgid "Дата приёма"
+msgstr "Appointment date"
+
+#: appointments/apps.py:7 appointments/models.py:24
+msgid "Записи на приём"
+msgstr "Appointments"
+
+#: appointments/filters.py:15
+msgid "Врач (id)"
+msgstr "Doctor (id)"
+
+#: appointments/filters.py:16
+msgid "Пациент (id)"
+msgstr "Patient (id)"
+
+#: appointments/models.py:18
+msgid "Время приёма"
+msgstr "Appointment time"
+
+#: appointments/models.py:19
+msgid "Причина посещения"
+msgstr "Reason for visit"
+
+#: appointments/models.py:20
+msgid "Создана"
+msgstr "Created"
+
+#: appointments/models.py:23
+msgid "Запись на приём"
+msgstr "Appointment"
+
+#: appointments/models.py:58
+msgid "Комментарий"
+msgstr "Comment"
+
+#: appointments/models.py:59
+msgid "Дата отзыва"
+msgstr "Review date"
+
+#: appointments/models.py:62
+msgid "Оценка за приём"
+msgstr "Appointment rating"
+
+#: appointments/models.py:63
+msgid "Оценки за приём"
+msgstr "Appointment ratings"
+
+#: appointments/models.py:53
+msgid "Запись"
+msgstr "Appointment"
+
+#: appointments/serializers.py:60
+msgid "Напишите причину посещения."
+msgstr "Please describe the reason for your visit."
+
+#: appointments/serializers.py:73
+msgid "Этот врач сейчас не ведёт приём."
+msgstr "This doctor is not seeing patients at the moment."
+
+#: appointments/serializers.py:78
+msgid "Нельзя записаться на прошедшую дату."
+msgstr "You cannot book a past date."
+
+#: appointments/serializers.py:87
+msgid "В этот день клиника не работает."
+msgstr "The clinic is closed on this day."
+
+#: appointments/serializers.py:96
+msgid "Это время уже прошло."
+msgstr "This time has already passed."
+
+#: appointments/serializers.py:100
+msgid "Это время уже занято, выберите другое."
+msgstr "This time is already taken, please choose another one."
+
+#: appointments/serializers.py:108
+msgid "У вас уже есть запись на это время."
+msgstr "You already have an appointment at this time."
+
+#: appointments/serializers.py:81
+#, python-format
+msgid "Записаться можно не дальше чем на %(days)s дней вперёд."
+msgstr "You can book no more than %(days)s days ahead."
+
+#: appointments/serializers.py:90
+#, python-format
+msgid "Врач принимает с %(start)s до %(end)s, выберите время из списка свободных."
+msgstr "The doctor sees patients from %(start)s to %(end)s, please choose one of the free time slots."
+
+#: appointments/views.py:69
+msgid "Нельзя изменить прошедший приём."
+msgstr "You cannot change a past appointment."
+
+#: appointments/views.py:73
+msgid "Нельзя отменить прошедший приём."
+msgstr "You cannot cancel a past appointment."
+
+#: appointments/views.py:97
+msgid "Оценить приём можно только после того, как он прошёл."
+msgstr "You can rate an appointment only after it has taken place."
+
+#: appointments/views.py:99
+msgid "Вы уже оценили этот приём. Оценку можно изменить в отзывах."
+msgstr "You have already rated this appointment. You can change the rating in your reviews."
+
+#: clinic/urls.py:54
+msgid "Клиника «Здоровье» — администрирование"
+msgstr "Health Clinic — administration"
+
+#: clinic/urls.py:55
+msgid "Клиника «Здоровье»"
+msgstr "Health Clinic"
+
+#: clinic/urls.py:56
+msgid "Управление клиникой"
+msgstr "Clinic management"
+
+#: content/admin.py:25 content/models.py:46 content/models.py:50 doctors/models.py:32
+msgid "Фото"
+msgstr "Photo"
+
+#: content/apps.py:7
+msgid "Контент сайта"
+msgstr "Site content"
+
+#: content/models.py:21
+msgid "Заголовок"
+msgstr "Title"
+
+#: content/models.py:22
+msgid "Текст"
+msgstr "Text"
+
+#: content/models.py:23
+msgid "Вид"
+msgstr "Type"
+
+#: content/models.py:24
+msgid "Картинка"
+msgstr "Image"
+
+#: content/models.py:26
+msgid "Дата события / начало акции"
+msgstr "Event date / promotion start"
+
+#: content/models.py:28
+msgid "Акция действует до"
+msgstr "Promotion valid until"
+
+#: content/models.py:30
+msgid "Опубликовано"
+msgstr "Published"
+
+#: content/models.py:31
+msgid "Создано"
+msgstr "Created"
+
+#: content/models.py:16 content/models.py:34
+msgid "Объявление"
+msgstr "Announcement"
+
+#: content/models.py:35
+msgid "Доска объявлений"
+msgstr "Notice board"
+
+#: content/models.py:44 doctors/models.py:9
+msgid "Название"
+msgstr "Name"
+
+#: content/models.py:45 doctors/models.py:10
+msgid "Описание"
+msgstr "Description"
+
+#: content/models.py:47
+msgid "Добавлено"
+msgstr "Added"
+
+#: content/models.py:51
+msgid "Альбом клиники"
+msgstr "Clinic album"
+
+#: content/models.py:17
+msgid "Событие"
+msgstr "Event"
+
+#: content/models.py:18
+msgid "Акция"
+msgstr "Promotion"
+
+#: content/serializers.py:21
+msgid "Дата окончания не может быть раньше даты начала."
+msgstr "The end date cannot be earlier than the start date."
+
+#: core/apps.py:7
+msgid "Общее"
+msgstr "General"
+
+#: core/permissions.py:45
+msgid "Это не ваша запись или у вас нет прав на это действие."
+msgstr "This is not your appointment, or you do not have permission for this action."
+
+#: core/views.py:21
+msgid "API клиники «Здоровье»"
+msgstr "Health Clinic API"
+
+#: doctors/admin.py:68
+msgid "Фото не загружено"
+msgstr "No photo uploaded"
+
+#: doctors/admin.py:18
+msgid "Врачей"
+msgstr "Doctors"
+
+#: doctors/admin.py:36
+msgid "Приём"
+msgstr "Schedule"
+
+#: doctors/admin.py:49
+msgid "Часы приёма"
+msgstr "Office hours"
+
+#: doctors/admin.py:62
+msgid "Открыть"
+msgstr "Open"
+
+#: doctors/admin.py:59
+msgid "История приёмов"
+msgstr "Appointment history"
+
+#: doctors/admin.py:64
+msgid "Превью"
+msgstr "Preview"
+
+#: doctors/apps.py:7 doctors/models.py:44
+msgid "Врачи"
+msgstr "Doctors"
+
+#: doctors/models.py:13 doctors/models.py:28
+msgid "Специальность"
+msgstr "Specialty"
+
+#: doctors/models.py:14
+msgid "Специальности"
+msgstr "Specialties"
+
+#: doctors/models.py:23
+msgid "Фамилия"
+msgstr "Last name"
+
+#: doctors/models.py:24
+msgid "Имя"
+msgstr "First name"
+
+#: doctors/models.py:25
+msgid "Отчество"
+msgstr "Middle name"
+
+#: doctors/models.py:29
+msgid "Стаж (лет)"
+msgstr "Experience (years)"
+
+#: doctors/models.py:30
+msgid "Кабинет"
+msgstr "Room"
+
+#: doctors/models.py:31
+msgid "О враче"
+msgstr "About the doctor"
+
+#: doctors/models.py:35
+msgid "Начало приёма"
+msgstr "Office hours start"
+
+#: doctors/models.py:36
+msgid "Конец приёма"
+msgstr "Office hours end"
+
+#: doctors/models.py:40
+msgid "Ведёт приём"
+msgstr "Accepting patients"
+
+#: doctors/serializers.py:32
+msgid "Конец приёма должен быть позже начала."
+msgstr "Office hours must end after they start."
+
+#: doctors/views.py:109
+msgid "Недостаточно прав."
+msgstr "Insufficient permissions."
+
+#: doctors/views.py:72
+msgid "У врача есть записи пациентов. Снимите галочку «Ведёт приём» вместо удаления."
+msgstr "The doctor has patient appointments. Uncheck \"Accepting patients\" instead of deleting."
+
+#: doctors/views.py:83
+msgid "Укажите дату в формате ГГГГ-ММ-ДД, например ?date=2026-12-15"
+msgstr "Specify the date in YYYY-MM-DD format, for example ?date=2026-12-15"
+
+#: templates/admin/base_site.html:35
+msgid "Язык"
+msgstr "Language"

@@ -1,0 +1,951 @@
+# Перевод курсовой «Клиника» на узбекский язык (латиница).
+# Русский текст в коде - это msgid, перевод пишется в msgstr.
+# После правки файла выполнить: python manage.py compile_po
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: clinic_coursework\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+
+# ---------------------------------------- ТЕКСТЫ ПРОЕКТА ----------------------------------------
+
+#: accounts/admin.py:26 doctors/admin.py:45
+msgid "ФИО"
+msgstr "F.I.Sh."
+
+#: accounts/admin.py:30
+msgid "Логин"
+msgstr "Login"
+
+#: accounts/admin.py:34
+msgid "Записей"
+msgstr "Yozuvlar"
+
+#: accounts/admin.py:42
+msgid "Открыть записи"
+msgstr "Yozuvlarni ochish"
+
+#: accounts/admin.py:38
+msgid "История"
+msgstr "Tarix"
+
+#: accounts/admin.py:49
+msgid "Записей пока нет"
+msgstr "Hozircha yozuvlar yoʻq"
+
+#: accounts/admin.py:62
+msgid "Дата"
+msgstr "Sana"
+
+#: accounts/admin.py:62 appointments/admin.py:49 appointments/models.py:16 doctors/admin.py:34 doctors/models.py:43
+msgid "Врач"
+msgstr "Shifokor"
+
+#: accounts/admin.py:62 appointments/admin.py:30
+msgid "Причина"
+msgstr "Sabab"
+
+#: accounts/admin.py:62 appointments/admin.py:34 appointments/models.py:55 doctors/admin.py:53
+msgid "Оценка"
+msgstr "Baho"
+
+#: accounts/admin.py:44
+msgid "История посещений"
+msgstr "Tashriflar tarixi"
+
+#: accounts/apps.py:7 accounts/models.py:19
+msgid "Пациенты"
+msgstr "Bemorlar"
+
+#: accounts/models.py:14
+msgid "Телефон"
+msgstr "Telefon"
+
+#: accounts/models.py:15
+msgid "Дата рождения"
+msgstr "Tugʻilgan sana"
+
+#: accounts/models.py:18 appointments/admin.py:26 appointments/admin.py:53 appointments/models.py:13
+msgid "Пациент"
+msgstr "Bemor"
+
+#: accounts/models.py:13
+msgid "Пользователь"
+msgstr "Foydalanuvchi"
+
+#: accounts/serializers.py:13
+msgid "Повтор пароля"
+msgstr "Parolni takrorlang"
+
+#: accounts/serializers.py:28
+msgid "Пароли не совпадают."
+msgstr "Parollar mos kelmadi."
+
+#: appointments/admin.py:57 appointments/filters.py:17 appointments/models.py:17
+msgid "Дата приёма"
+msgstr "Qabul sanasi"
+
+#: appointments/apps.py:7 appointments/models.py:24
+msgid "Записи на приём"
+msgstr "Qabulga yozuvlar"
+
+#: appointments/filters.py:15
+msgid "Врач (id)"
+msgstr "Shifokor (id)"
+
+#: appointments/filters.py:16
+msgid "Пациент (id)"
+msgstr "Bemor (id)"
+
+#: appointments/models.py:18
+msgid "Время приёма"
+msgstr "Qabul vaqti"
+
+#: appointments/models.py:19
+msgid "Причина посещения"
+msgstr "Tashrif sababi"
+
+#: appointments/models.py:20
+msgid "Создана"
+msgstr "Yaratilgan"
+
+#: appointments/models.py:23
+msgid "Запись на приём"
+msgstr "Qabulga yozuv"
+
+#: appointments/models.py:58
+msgid "Комментарий"
+msgstr "Izoh"
+
+#: appointments/models.py:59
+msgid "Дата отзыва"
+msgstr "Fikr sanasi"
+
+#: appointments/models.py:62
+msgid "Оценка за приём"
+msgstr "Qabul uchun baho"
+
+#: appointments/models.py:63
+msgid "Оценки за приём"
+msgstr "Qabul uchun baholar"
+
+#: appointments/models.py:53
+msgid "Запись"
+msgstr "Yozuv"
+
+#: appointments/serializers.py:60
+msgid "Напишите причину посещения."
+msgstr "Tashrif sababini yozing."
+
+#: appointments/serializers.py:73
+msgid "Этот врач сейчас не ведёт приём."
+msgstr "Bu shifokor hozir qabul qilmayapti."
+
+#: appointments/serializers.py:78
+msgid "Нельзя записаться на прошедшую дату."
+msgstr "Oʻtgan sanaga yozilib boʻlmaydi."
+
+#: appointments/serializers.py:87
+msgid "В этот день клиника не работает."
+msgstr "Bu kuni klinika ishlamaydi."
+
+#: appointments/serializers.py:96
+msgid "Это время уже прошло."
+msgstr "Bu vaqt allaqachon oʻtib ketgan."
+
+#: appointments/serializers.py:100
+msgid "Это время уже занято, выберите другое."
+msgstr "Bu vaqt band, boshqasini tanlang."
+
+#: appointments/serializers.py:108
+msgid "У вас уже есть запись на это время."
+msgstr "Sizda bu vaqtga allaqachon yozuv bor."
+
+#: appointments/serializers.py:81
+#, python-format
+msgid "Записаться можно не дальше чем на %(days)s дней вперёд."
+msgstr "Faqat %(days)s kun oldinga yozilish mumkin."
+
+#: appointments/serializers.py:90
+#, python-format
+msgid "Врач принимает с %(start)s до %(end)s, выберите время из списка свободных."
+msgstr "Shifokor %(start)s dan %(end)s gacha qabul qiladi, boʻsh vaqtlar roʻyxatidan tanlang."
+
+#: appointments/views.py:69
+msgid "Нельзя изменить прошедший приём."
+msgstr "Oʻtgan qabulni oʻzgartirib boʻlmaydi."
+
+#: appointments/views.py:73
+msgid "Нельзя отменить прошедший приём."
+msgstr "Oʻtgan qabulni bekor qilib boʻlmaydi."
+
+#: appointments/views.py:97
+msgid "Оценить приём можно только после того, как он прошёл."
+msgstr "Qabulni faqat u oʻtgandan keyin baholash mumkin."
+
+#: appointments/views.py:99
+msgid "Вы уже оценили этот приём. Оценку можно изменить в отзывах."
+msgstr "Siz bu qabulni allaqachon baholagansiz. Bahoni fikrlar boʻlimida oʻzgartirish mumkin."
+
+#: clinic/urls.py:54
+msgid "Клиника «Здоровье» — администрирование"
+msgstr "«Salomatlik» klinikasi — boshqaruv paneli"
+
+#: clinic/urls.py:55
+msgid "Клиника «Здоровье»"
+msgstr "«Salomatlik» klinikasi"
+
+#: clinic/urls.py:56
+msgid "Управление клиникой"
+msgstr "Klinikani boshqarish"
+
+#: content/admin.py:25 content/models.py:46 content/models.py:50 doctors/models.py:32
+msgid "Фото"
+msgstr "Surat"
+
+#: content/apps.py:7
+msgid "Контент сайта"
+msgstr "Sayt kontenti"
+
+#: content/models.py:21
+msgid "Заголовок"
+msgstr "Sarlavha"
+
+#: content/models.py:22
+msgid "Текст"
+msgstr "Matn"
+
+#: content/models.py:23
+msgid "Вид"
+msgstr "Turi"
+
+#: content/models.py:24
+msgid "Картинка"
+msgstr "Rasm"
+
+#: content/models.py:26
+msgid "Дата события / начало акции"
+msgstr "Tadbir sanasi / aksiya boshlanishi"
+
+#: content/models.py:28
+msgid "Акция действует до"
+msgstr "Aksiya tugash sanasi"
+
+#: content/models.py:30
+msgid "Опубликовано"
+msgstr "Eʼlon qilingan"
+
+#: content/models.py:31
+msgid "Создано"
+msgstr "Yaratilgan"
+
+#: content/models.py:16 content/models.py:34
+msgid "Объявление"
+msgstr "Eʼlon"
+
+#: content/models.py:35
+msgid "Доска объявлений"
+msgstr "Eʼlonlar taxtasi"
+
+#: content/models.py:44 doctors/models.py:9
+msgid "Название"
+msgstr "Nomi"
+
+#: content/models.py:45 doctors/models.py:10
+msgid "Описание"
+msgstr "Tavsif"
+
+#: content/models.py:47
+msgid "Добавлено"
+msgstr "Qoʻshilgan"
+
+#: content/models.py:51
+msgid "Альбом клиники"
+msgstr "Klinika albomi"
+
+#: content/models.py:17
+msgid "Событие"
+msgstr "Tadbir"
+
+#: content/models.py:18
+msgid "Акция"
+msgstr "Aksiya"
+
+#: content/serializers.py:21
+msgid "Дата окончания не может быть раньше даты начала."
+msgstr "Tugash sanasi boshlanish sanasidan oldin boʻlishi mumkin emas."
+
+#: core/apps.py:7
+msgid "Общее"
+msgstr "Umumiy"
+
+#: core/permissions.py:45
+msgid "Это не ваша запись или у вас нет прав на это действие."
+msgstr "Bu sizning yozuvingiz emas yoki bu amal uchun huquqingiz yoʻq."
+
+#: core/views.py:21
+msgid "API клиники «Здоровье»"
+msgstr "«Salomatlik» klinikasi API"
+
+#: doctors/admin.py:68
+msgid "Фото не загружено"
+msgstr "Surat yuklanmagan"
+
+#: doctors/admin.py:18
+msgid "Врачей"
+msgstr "Shifokorlar"
+
+#: doctors/admin.py:36
+msgid "Приём"
+msgstr "Qabul"
+
+#: doctors/admin.py:49
+msgid "Часы приёма"
+msgstr "Qabul soatlari"
+
+#: doctors/admin.py:62
+msgid "Открыть"
+msgstr "Ochish"
+
+#: doctors/admin.py:59
+msgid "История приёмов"
+msgstr "Qabullar tarixi"
+
+#: doctors/admin.py:64
+msgid "Превью"
+msgstr "Oldindan koʻrish"
+
+#: doctors/apps.py:7 doctors/models.py:44
+msgid "Врачи"
+msgstr "Shifokorlar"
+
+#: doctors/models.py:13 doctors/models.py:28
+msgid "Специальность"
+msgstr "Mutaxassislik"
+
+#: doctors/models.py:14
+msgid "Специальности"
+msgstr "Mutaxassisliklar"
+
+#: doctors/models.py:23
+msgid "Фамилия"
+msgstr "Familiya"
+
+#: doctors/models.py:24
+msgid "Имя"
+msgstr "Ism"
+
+#: doctors/models.py:25
+msgid "Отчество"
+msgstr "Otasining ismi"
+
+#: doctors/models.py:29
+msgid "Стаж (лет)"
+msgstr "Ish staji (yil)"
+
+#: doctors/models.py:30
+msgid "Кабинет"
+msgstr "Kabinet"
+
+#: doctors/models.py:31
+msgid "О враче"
+msgstr "Shifokor haqida"
+
+#: doctors/models.py:35
+msgid "Начало приёма"
+msgstr "Qabul boshlanishi"
+
+#: doctors/models.py:36
+msgid "Конец приёма"
+msgstr "Qabul tugashi"
+
+#: doctors/models.py:40
+msgid "Ведёт приём"
+msgstr "Qabul qiladi"
+
+#: doctors/serializers.py:32
+msgid "Конец приёма должен быть позже начала."
+msgstr "Qabul tugashi boshlanishidan keyin boʻlishi kerak."
+
+#: doctors/views.py:109
+msgid "Недостаточно прав."
+msgstr "Huquqlar yetarli emas."
+
+#: doctors/views.py:72
+msgid "У врача есть записи пациентов. Снимите галочку «Ведёт приём» вместо удаления."
+msgstr "Shifokorda bemorlarning yozuvlari bor. Oʻchirish oʻrniga «Qabul qiladi» belgisini olib tashlang."
+
+#: doctors/views.py:83
+msgid "Укажите дату в формате ГГГГ-ММ-ДД, например ?date=2026-12-15"
+msgstr "Sanani YYYY-OO-KK formatida koʻrsating, masalan ?date=2026-12-15"
+
+#: templates/admin/base_site.html:35
+msgid "Язык"
+msgstr "Til"
+
+# ---------------------------------------- DJANGO REST FRAMEWORK, SIMPLEJWT, DJANGO ----------------------------------------
+# У этих библиотек нет узбекского перевода некоторых сообщений - добавляем свой
+
+msgid "This field may not be blank."
+msgstr "Bu maydon boʻsh boʻlishi mumkin emas."
+
+msgid "This field may not be null."
+msgstr "Bu maydon boʻsh qoldirilishi mumkin emas."
+
+msgid "A valid integer is required."
+msgstr "Butun son kiriting."
+
+msgid "A valid number is required."
+msgstr "Son kiriting."
+
+msgid "Ensure this field has at least {min_length} characters."
+msgstr "Bu maydonda kamida {min_length} ta belgi boʻlishi kerak."
+
+msgid "Ensure this field has no more than {max_length} characters."
+msgstr "Bu maydonda {max_length} tadan ortiq belgi boʻlmasligi kerak."
+
+msgid "Date has wrong format. Use one of these formats instead: {format}."
+msgstr "Sana notoʻgʻri formatda. Quyidagi formatlardan birini ishlating: {format}."
+
+msgid "Time has wrong format. Use one of these formats instead: {format}."
+msgstr "Vaqt notoʻgʻri formatda. Quyidagi formatlardan birini ishlating: {format}."
+
+msgid "Invalid pk \"{pk_value}\" - object does not exist."
+msgstr "Notoʻgʻri id \"{pk_value}\" — bunday obyekt mavjud emas."
+
+msgid "Incorrect type. Expected pk value, received {data_type}."
+msgstr "Notoʻgʻri tur. id kutilgan edi, {data_type} keldi."
+
+msgid "Authentication credentials were not provided."
+msgstr "Avtorizatsiya maʼlumotlari berilmagan. Tizimga kiring."
+
+msgid "Incorrect authentication credentials."
+msgstr "Avtorizatsiya maʼlumotlari notoʻgʻri."
+
+msgid "You do not have permission to perform this action."
+msgstr "Bu amalni bajarish uchun sizda huquq yoʻq."
+
+msgid "Not found."
+msgstr "Topilmadi."
+
+msgid "Invalid page."
+msgstr "Notoʻgʻri sahifa."
+
+msgid "Method \"{method}\" not allowed."
+msgstr "\"{method}\" metodiga ruxsat berilmagan."
+
+msgid "The submitted data was not a file. Check the encoding type on the form."
+msgstr "Yuborilgan maʼlumot fayl emas. Formaning kodlash turini tekshiring."
+
+msgid "Filters"
+msgstr "Filtrlar"
+
+msgid "Ordering"
+msgstr "Saralash"
+
+msgid "Log in"
+msgstr "Kirish"
+
+msgid "A user with that username already exists."
+msgstr "Bunday loginli foydalanuvchi allaqachon mavjud."
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Majburiy. 150 ta belgigacha. Faqat harflar, raqamlar va @/./+/-/_ belgilari."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Toʻgʻri login kiriting. U faqat harflar, raqamlar va @/./+/-/_ belgilaridan iborat boʻlishi mumkin."
+
+msgid "This password is too common."
+msgstr "Bu parol juda oddiy."
+
+msgid "This password is entirely numeric."
+msgstr "Parol faqat raqamlardan iborat."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Parol %(verbose_name)s ga juda oʻxshash."
+
+msgid "No active account found with the given credentials"
+msgstr "Bunday login va parolli faol hisob topilmadi"
+
+msgid "Given token not valid for any token type"
+msgstr "Token yaroqsiz"
+
+msgid "Token is invalid or expired"
+msgstr "Token yaroqsiz yoki muddati tugagan"
+
+msgid "Token is invalid"
+msgstr "Token yaroqsiz"
+
+msgid "Token is expired"
+msgstr "Token muddati tugagan"
+
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Parol juda qisqa. U kamida %d ta belgidan iborat boʻlishi kerak."
+
+# ---------------------------------------- АДМИН-ПАНЕЛЬ DJANGO ----------------------------------------
+# В узбекском переводе Django нет части строк админки - без них она была бы наполовину на русском
+
+msgid "Django site admin"
+msgstr "Django sayt boshqaruvi"
+
+msgid "Django administration"
+msgstr "Django boshqaruvi"
+
+msgid "Site administration"
+msgstr "Sayt boshqaruvi"
+
+#, python-format
+msgid "%(app)s administration"
+msgstr "%(app)s boshqaruvi"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+msgid "We’re sorry, but the requested page could not be found."
+msgstr "Kechirasiz, soʻralgan sahifa topilmadi."
+
+msgid "Skip to main content"
+msgstr "Asosiy kontentga oʻtish"
+
+msgid "Breadcrumbs"
+msgstr "Navigatsiya zanjiri"
+
+msgid "Sidebar"
+msgstr "Yon panel"
+
+msgid "Start typing to filter…"
+msgstr "Filtrlash uchun yozishni boshlang…"
+
+msgid "Filter navigation items"
+msgstr "Navigatsiya elementlarini filtrlash"
+
+msgid "Model name"
+msgstr "Model nomi"
+
+msgid "Add link"
+msgstr "Qoʻshish havolasi"
+
+msgid "Change or view list link"
+msgstr "Roʻyxatni oʻzgartirish yoki koʻrish havolasi"
+
+msgid "You don’t have permission to view or edit anything."
+msgstr "Sizda hech narsani koʻrish yoki tahrirlash huquqi yoʻq."
+
+msgid "Toggle theme (current theme: auto)"
+msgstr "Mavzuni almashtirish (joriy mavzu: avtomatik)"
+
+msgid "Toggle theme (current theme: light)"
+msgstr "Mavzuni almashtirish (joriy mavzu: yorugʻ)"
+
+msgid "Toggle theme (current theme: dark)"
+msgstr "Mavzuni almashtirish (joriy mavzu: qorongʻi)"
+
+#, python-format
+msgid "You are authenticated as %(username)s, but are not authorized to access this page. Would you like to login to a different account?"
+msgstr "Siz %(username)s sifatida kirgansiz, lekin bu sahifaga kirish huquqingiz yoʻq. Boshqa hisob bilan kirishni xohlaysizmi?"
+
+msgid "Forgotten your login credentials?"
+msgstr "Login maʼlumotlaringizni unutdingizmi?"
+
+msgid "Logout"
+msgstr "Chiqish"
+
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Bugun saytda vaqt ajratganingiz uchun rahmat."
+
+msgid "Log in again"
+msgstr "Qayta kirish"
+
+msgid "Select %s to change"
+msgstr "Oʻzgartirish uchun %sni tanlang"
+
+msgid "Select %s to view"
+msgstr "Koʻrish uchun %sni tanlang"
+
+#, python-format
+msgid "Search %(name)s"
+msgstr "%(name)s boʻyicha qidirish"
+
+#, python-format
+msgid "%(full_result_count)s total"
+msgstr "jami %(full_result_count)s ta"
+
+msgid "Show all"
+msgstr "Hammasini koʻrsatish"
+
+msgid "Run"
+msgstr "Bajarish"
+
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s tadan 0 tasi tanlandi"
+
+#, python-format
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "%(module_name)s: barcha %(total_count)s tasini tanlash"
+
+msgid "Clear selection"
+msgstr "Tanlovni bekor qilish"
+
+msgid "Select all objects on this page for an action"
+msgstr "Amal uchun ushbu sahifadagi barcha obyektlarni tanlash"
+
+msgid "Select this object for an action - {}"
+msgstr "Amal uchun ushbu obyektni tanlash - {}"
+
+msgid "No action selected."
+msgstr "Hech qanday amal tanlanmadi."
+
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "Amal bajarish uchun elementlarni tanlash kerak. Hech qanday element oʻzgartirilmadi."
+
+#, python-format
+msgid "Filter by %(field_name)s"
+msgstr "%(field_name)s boʻyicha filtrlash"
+
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s boʻyicha "
+
+msgid "Hide counts"
+msgstr "Sonlarni yashirish"
+
+msgid "Show counts"
+msgstr "Sonlarni koʻrsatish"
+
+msgid "Clear all filters"
+msgstr "Barcha filtrlarni tozalash"
+
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Saralash ustuvorligi: %(priority_number)s"
+
+msgid "Toggle sorting"
+msgstr "Saralashni almashtirish"
+
+#, python-format
+msgid "Pagination %(name)s"
+msgstr "%(name)s sahifalari"
+
+#, python-format
+msgid "Pagination %(name)s entries"
+msgstr "%(name)s yozuvlari sahifalari"
+
+msgid "Save as new"
+msgstr "Yangi sifatida saqlash"
+
+msgid "Save and add another"
+msgstr "Saqlash va yana qoʻshish"
+
+msgid "Save and continue editing"
+msgstr "Saqlash va tahrirlashni davom ettirish"
+
+msgid "Save and view"
+msgstr "Saqlash va koʻrish"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "History"
+msgstr "Tarix"
+
+msgid "Error:"
+msgstr "Xato:"
+
+msgid "None available"
+msgstr "Mavjud emas"
+
+#, python-format
+msgid "Change selected %(model)s"
+msgstr "Tanlangan %(model)sni oʻzgartirish"
+
+#, python-format
+msgid "Add another %(model)s"
+msgstr "Yana %(model)s qoʻshish"
+
+#, python-format
+msgid "Delete selected %(model)s"
+msgstr "Tanlangan %(model)sni oʻchirish"
+
+#, python-format
+msgid "View selected %(model)s"
+msgstr "Tanlangan %(model)sni koʻrish"
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "Bir nechtasini tanlash uchun «Control» (Mac’da «Command») tugmasini bosib turing."
+
+msgid "Popup closing…"
+msgstr "Oyna yopilmoqda…"
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} «{obj}» muvaffaqiyatli qoʻshildi."
+
+msgid "You may edit it again below."
+msgstr "Uni quyida yana tahrirlashingiz mumkin."
+
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} «{obj}» muvaffaqiyatli qoʻshildi. Quyida yana {name} qoʻshishingiz mumkin."
+
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} «{obj}» muvaffaqiyatli oʻzgartirildi. Uni quyida yana tahrirlashingiz mumkin."
+
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} «{obj}» muvaffaqiyatli oʻzgartirildi. Quyida yana {name} qoʻshishingiz mumkin."
+
+#, python-format
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "ID raqami «%(key)s» boʻlgan %(name)s mavjud emas. Ehtimol, u oʻchirilgandir?"
+
+msgid "Delete multiple objects"
+msgstr "Bir nechta obyektni oʻchirish"
+
+msgid "Objects"
+msgstr "Obyektlar"
+
+msgid "Yes, I’m sure"
+msgstr "Ha, ishonchim komil"
+
+msgid "No, take me back"
+msgstr "Yoʻq, orqaga qaytish"
+
+#, python-format
+msgid "Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? All of the following related items will be deleted:"
+msgstr "%(object_name)s «%(escaped_object)s» ni oʻchirishga ishonchingiz komilmi? Quyidagi barcha bogʻliq obyektlar ham oʻchiriladi:"
+
+#, python-format
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "Tanlangan %(objects_name)sni oʻchirishga ishonchingiz komilmi? Quyidagi barcha obyektlar va ularning bogʻliq elementlari oʻchiriladi:"
+
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would require deleting the following protected related objects:"
+msgstr "%(object_name)s «%(escaped_object)s» ni oʻchirish uchun quyidagi himoyalangan bogʻliq obyektlarni ham oʻchirish kerak:"
+
+#, python-format
+msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
+msgstr "Tanlangan %(objects_name)sni oʻchirish uchun quyidagi himoyalangan bogʻliq obyektlarni ham oʻchirish kerak:"
+
+#, python-format
+msgid "Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: %(related_objects)s"
+msgstr "%(class_name)s %(instance)sni oʻchirish uchun quyidagi himoyalangan bogʻliq obyektlarni ham oʻchirish kerak: %(related_objects)s"
+
+msgid "Change history: %s"
+msgstr "Oʻzgarishlar tarixi: %s"
+
+msgid "Date/time"
+msgstr "Sana/vaqt"
+
+msgid "User"
+msgstr "Foydalanuvchi"
+
+msgid "Action"
+msgstr "Amal"
+
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "Bu obyektning oʻzgarishlar tarixi yoʻq. Ehtimol, u boshqaruv paneli orqali qoʻshilmagan."
+
+msgid "Added:"
+msgstr "Qoʻshildi:"
+
+msgid "Changed:"
+msgstr "Oʻzgartirildi:"
+
+msgid "Deleted:"
+msgstr "Oʻchirildi:"
+
+msgid "Unknown content"
+msgstr "Nomaʼlum kontent"
+
+msgid "Added {name} “{object}”."
+msgstr "{name} «{object}» qoʻshildi."
+
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} «{object}» uchun {fields} oʻzgartirildi."
+
+msgid "Deleted {name} “{object}”."
+msgstr "{name} «{object}» oʻchirildi."
+
+msgid "Changed {fields}."
+msgstr "{fields} oʻzgartirildi."
+
+msgid "Added."
+msgstr "Qoʻshildi."
+
+msgid "No fields changed."
+msgstr "Hech qanday maydon oʻzgartirilmadi."
+
+msgid "Password change"
+msgstr "Parolni oʻzgartirish"
+
+msgid "Your password was changed."
+msgstr "Parolingiz oʻzgartirildi."
+
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "Xavfsizlik uchun eski parolingizni, soʻngra yangi parolni ikki marta kiriting."
+
+msgid "Change my password"
+msgstr "Parolimni oʻzgartirish"
+
+msgid "New password:"
+msgstr "Yangi parol:"
+
+msgid "Confirm password:"
+msgstr "Parolni tasdiqlang:"
+
+msgid "Set password"
+msgstr "Parol oʻrnatish"
+
+msgid "Reset password"
+msgstr "Parolni tiklash"
+
+msgid "Old password"
+msgstr "Eski parol"
+
+#, python-format
+msgid "Enter a new password for the user <strong>%(username)s</strong>."
+msgstr "<strong>%(username)s</strong> foydalanuvchisi uchun yangi parol kiriting."
+
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "Foydalanuvchi yaratilgandan soʻng uning boshqa sozlamalarini tahrirlashingiz mumkin."
+
+msgid "Password change successful"
+msgstr "Parol muvaffaqiyatli oʻzgartirildi"
+
+msgid "Logged out"
+msgstr "Tizimdan chiqildi"
+
+msgid "Password-based authentication"
+msgstr "Parol orqali kirish"
+
+msgid "Enabled"
+msgstr "Yoqilgan"
+
+msgid "Disabled"
+msgstr "Oʻchirilgan"
+
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "Parollar ochiq holda saqlanmaydi, shuning uchun foydalanuvchi parolini koʻrib boʻlmaydi."
+
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "Foydalanuvchi parol orqali kira oladimi. Agar oʻchirilsa, u boshqa usullar (masalan, Single Sign-On yoki LDAP) orqali kirishi mumkin."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Parolingiz boshqa shaxsiy maʼlumotlaringizga juda oʻxshash boʻlmasligi kerak."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Parolingiz keng tarqalgan parol boʻlmasligi kerak."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Parolingiz faqat raqamlardan iborat boʻlmasligi kerak."
+
+msgid "username"
+msgstr "foydalanuvchi nomi"
+
+msgid "first name"
+msgstr "ism"
+
+msgid "last name"
+msgstr "familiya"
+
+msgid "email address"
+msgstr "elektron pochta manzili"
+
+msgid "staff status"
+msgstr "xodim maqomi"
+
+msgid "Designates whether the user can log into this admin site."
+msgstr "Foydalanuvchi boshqaruv paneliga kira oladimi yoki yoʻqligini belgilaydi."
+
+msgid "active"
+msgstr "faol"
+
+msgid "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+msgstr "Foydalanuvchi faol hisoblanadimi yoki yoʻqligini belgilaydi. Hisobni oʻchirish oʻrniga shu belgini olib tashlang."
+
+msgid "date joined"
+msgstr "roʻyxatdan oʻtgan sana"
+
+msgid "superuser status"
+msgstr "superfoydalanuvchi maqomi"
+
+msgid "Designates that this user has all permissions without explicitly assigning them."
+msgstr "Foydalanuvchiga barcha huquqlar alohida belgilanmasdan beriladi."
+
+msgid "groups"
+msgstr "guruhlar"
+
+msgid "group"
+msgstr "guruh"
+
+msgid "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+msgstr "Foydalanuvchi aʼzo boʻlgan guruhlar. U har bir guruhiga berilgan barcha huquqlarni oladi."
+
+msgid "user permissions"
+msgstr "foydalanuvchi huquqlari"
+
+msgid "Specific permissions for this user."
+msgstr "Ushbu foydalanuvchi uchun alohida huquqlar."
+
+msgid "users"
+msgstr "foydalanuvchilar"
+
+msgid "name"
+msgstr "nomi"
+
+msgid "codename"
+msgstr "kod nomi"
+
+msgid "permission"
+msgstr "huquq"
+
+msgid "permissions"
+msgstr "huquqlar"
+
+msgid "- Select an option -"
+msgstr "- Variantni tanlang -"
+
+msgid "No %s matches the given query."
+msgstr "Soʻrovga mos %s topilmadi."
+
+#, python-format
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(count)s ta %(name)s muvaffaqiyatli oʻzgartirildi."
+
+#, python-format
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)s ta tanlandi"
+
+#, python-format
+msgid "…and %(count)d more object."
+msgid_plural "…and %(count)d more objects."
+msgstr[0] "…va yana %(count)d ta obyekt."
+
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "Iltimos, quyidagi xatolarni tuzating."
+
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "yozuv"
+
+#, python-format
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s ta natija"
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Parolingiz kamida %(min_length)d ta belgidan iborat boʻlishi kerak."

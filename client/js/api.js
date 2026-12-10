@@ -3,17 +3,18 @@
  *
  * Все запросы к серверу идут через функцию request():
  *  1. подставляет адрес сервера из config.js
- *  2. добавляет JWT-токен в заголовок Authorization
+ *  2. добавляет JWT-токен в заголовок Authorization и язык в заголовок Accept-Language
  *  3. если access-токен истёк (ответ 401) - получает новый по refresh-токену и повторяет запрос
  *  4. превращает ответ в JSON, а ошибки - в ApiError с понятным текстом
  */
 import { API_URL } from './config.js';
+import { getLanguage, t } from './i18n.js';
 import { clearTokens, getAccessToken, getRefreshToken, saveTokens } from './tokens.js';
 
 /** Ошибка от сервера: status - HTTP-код, data - тело ответа (ошибки по полям) */
 export class ApiError extends Error {
     constructor(status, data) {
-        super(errorToText(data) || `Ошибка сервера (${status})`);
+        super(errorToText(data) || t('Ошибка сервера ({status})', { status }));
         this.status = status;
         this.data = data;
     }
@@ -42,7 +43,7 @@ async function refreshAccessToken() {
 
     const response = await fetch(`${API_URL}/auth/refresh/`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Accept-Language': getLanguage() },
         body: JSON.stringify({ refresh }),
     });
 
@@ -59,11 +60,15 @@ async function refreshAccessToken() {
 
 /**
  * Основная функция запроса.
- * @param {string} path   - путь после /api, например '/doctors/'
+ * @param {string} path   - путь после /api/v1, например '/doctors/'
  * @param {object} options - method, body (объект -> JSON), auth (отправлять ли токен)
  */
 export async function request(path, { method = 'GET', body = null, auth = true, retry = true } = {}) {
-    const headers = { 'Content-Type': 'application/json' };
+    const headers = {
+        'Content-Type': 'application/json',
+        // сервер ответит на этом языке (LocaleMiddleware в Django)
+        'Accept-Language': getLanguage(),
+    };
 
     const token = getAccessToken();
     if (auth && token) {
@@ -79,7 +84,7 @@ export async function request(path, { method = 'GET', body = null, auth = true, 
         });
     } catch {
         // сервер выключен или CORS не пустил запрос
-        throw new ApiError(0, { detail: 'Нет связи с сервером. Проверьте, что Django запущен.' });
+        throw new ApiError(0, { detail: t('Нет связи с сервером. Проверьте, что Django запущен.') });
     }
 
     // Токен истёк - обновляем и повторяем запрос один раз.

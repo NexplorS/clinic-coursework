@@ -24,9 +24,52 @@
     --success: #5f8466;
     --success-soft: #e9f0e9;
     --star: #b9a06a;
+    --star-empty: #d6d2c6;
+
+    --on-primary: #ffffff;    /* текст на кнопках основного цвета */
+    --footer-bg: #e9ece8;
+    --input-bg: #fbfcfb;
+    --danger-border: #d6b8b5;
+    --badge-promo-text: #7d6a4b;
+    --badge-news-text: #5a6e5a;
+    --overlay: rgba(47, 58, 61, .55);
 
     --radius: 10px;
     --shadow: 0 1px 2px rgba(47, 58, 61, .06), 0 4px 16px rgba(47, 58, 61, .05);
+}
+
+/* ---------- Тёмная тема (кнопка ☾ / ☀ в шапке, как в проекте AutoSalon) ----------
+   Меняем только значения переменных - все остальные стили подхватят их сами. */
+body.dark-theme {
+    --bg: #1f2527;
+    --surface: #283033;
+    --text: #dfe5e3;
+    --muted: #9ba7a8;
+    --border: #3a4548;
+
+    --primary: #7fa2a8;
+    --primary-dark: #a9c4c8;
+    --primary-soft: #2f3e41;
+
+    --sage-soft: #2b352f;
+    --sand-soft: #36332c;
+
+    --danger: #cf9393;
+    --danger-soft: #3c2f2f;
+    --success: #93b99a;
+    --success-soft: #2a372d;
+    --star: #cdb47c;
+    --star-empty: #4a5254;
+
+    --on-primary: #1f2527;
+    --footer-bg: #232a2c;
+    --input-bg: #222a2c;
+    --danger-border: #6e4f4f;
+    --badge-promo-text: #d2bf98;
+    --badge-news-text: #a9c2a9;
+    --overlay: rgba(10, 14, 15, .7);
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 4px 16px rgba(0, 0, 0, .2);
 }
 
 /* ---------- Базовые стили ---------- */
@@ -82,7 +125,7 @@ img { max-width: 100%; display: block; }
 .site-header .container {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 16px;
     min-height: 64px;
     flex-wrap: wrap;
 }
@@ -103,7 +146,7 @@ img { max-width: 100%; display: block; }
     height: 32px;
     border-radius: 8px;
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     display: grid;
     place-items: center;
     font-size: 1.1rem;
@@ -117,7 +160,8 @@ img { max-width: 100%; display: block; }
 }
 
 .nav a {
-    padding: 8px 12px;
+    padding: 8px 10px;
+    white-space: nowrap;
     border-radius: 8px;
     color: var(--muted);
     text-decoration: none;
@@ -133,6 +177,29 @@ img { max-width: 100%; display: block; }
     gap: 8px;
 }
 
+/* Выбор языка и кнопка темы */
+.header-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.language-select,
+.theme-button {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+.theme-button { width: 34px; padding: 0; font-size: 1rem; }
+.language-select:hover, .theme-button:hover { border-color: var(--primary); }
+
 .menu-toggle {
     display: none;
     margin-left: auto;
@@ -147,7 +214,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Подвал ---------- */
 .site-footer {
-    background: #e9ece8;
+    background: var(--footer-bg);
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: .92rem;
@@ -173,7 +240,7 @@ img { max-width: 100%; display: block; }
     border-radius: 8px;
     border: 1px solid var(--primary);
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     font: inherit;
     font-size: .95rem;
     text-decoration: none;
@@ -187,7 +254,7 @@ img { max-width: 100%; display: block; }
 .btn-outline { background: transparent; color: var(--primary-dark); }
 .btn-outline:hover { background: var(--primary-soft); }
 
-.btn-danger { background: transparent; color: var(--danger); border-color: #d6b8b5; }
+.btn-danger { background: transparent; color: var(--danger); border-color: var(--danger-border); }
 .btn-danger:hover { background: var(--danger-soft); border-color: var(--danger); }
 
 .btn-small { padding: 6px 12px; font-size: .88rem; }
@@ -275,7 +342,7 @@ img { max-width: 100%; display: block; }
 
 /* Оценка звёздами */
 .stars { color: var(--star); letter-spacing: 2px; }
-.stars-empty { color: #d6d2c6; }
+.stars-empty { color: var(--star-empty); }
 .rating-line { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
 
 /* Объявления, события, акции */
@@ -289,8 +356,8 @@ img { max-width: 100%; display: block; }
 }
 
 .badge-event { background: var(--primary-soft); color: var(--primary-dark); }
-.badge-promo { background: var(--sand-soft); color: #7d6a4b; }
-.badge-news  { background: var(--sage-soft); color: #5a6e5a; }
+.badge-promo { background: var(--sand-soft); color: var(--badge-promo-text); }
+.badge-news  { background: var(--sage-soft); color: var(--badge-news-text); }
 
 .post-date { color: var(--muted); font-size: .9rem; }
 .post-text { white-space: pre-line; }
@@ -327,7 +394,7 @@ img { max-width: 100%; display: block; }
     padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fbfcfb;
+    background: var(--input-bg);
     color: var(--text);
     width: 100%;
 }
@@ -391,7 +458,7 @@ img { max-width: 100%; display: block; }
     padding: 8px 0;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fbfcfb;
+    background: var(--input-bg);
     font: inherit;
     font-size: .92rem;
     cursor: pointer;
@@ -399,7 +466,7 @@ img { max-width: 100%; display: block; }
 }
 
 .slot:hover { border-color: var(--primary); }
-.slot.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+.slot.selected { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
 .doctor-preview {
     display: flex;
@@ -476,7 +543,7 @@ img { max-width: 100%; display: block; }
     font-size: 1.6rem;
     line-height: 1;
     padding: 0 2px;
-    color: #d6d2c6;
+    color: var(--star-empty);
     cursor: pointer;
 }
 
@@ -544,7 +611,7 @@ img { max-width: 100%; display: block; }
 }
 
 .pagination button:hover:not(:disabled) { border-color: var(--primary); }
-.pagination button.current { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pagination button.current { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .pagination button:disabled { opacity: .45; cursor: default; }
 
 /* ---------- Пустые состояния и загрузка ---------- */
@@ -593,7 +660,7 @@ img { max-width: 100%; display: block; }
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(47, 58, 61, .55);
+    background: var(--overlay);
     display: grid;
     place-items: center;
     padding: 20px;
@@ -631,11 +698,17 @@ img { max-width: 100%; display: block; }
 .review-item p { margin: 4px 0 0; }
 
 /* ---------- Адаптивность ---------- */
-@media (max-width: 860px) {
+/* шапка: на узком экране меню прячется под кнопку ☰ (на узбекском и английском пункты длиннее) */
+@media (max-width: 1080px) {
     .menu-toggle { display: block; }
-    .nav, .header-user { display: none; width: 100%; }
+    /* flex: 0 0 100% - каждый блок занимает отдельную строку под логотипом */
+    .nav, .header-user, .header-tools { display: none; flex: 0 0 100%; }
     .site-header.open .nav { display: flex; flex-direction: column; }
-    .site-header.open .header-user { display: flex; padding-bottom: 12px; }
+    .site-header.open .header-user,
+    .site-header.open .header-tools { display: flex; padding-bottom: 12px; }
+}
+
+@media (max-width: 860px) {
     .form-row { grid-template-columns: 1fr; }
     .hero h1 { font-size: 1.7rem; }
 }

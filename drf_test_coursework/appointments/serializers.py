@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .models import Appointment, Review
@@ -56,7 +57,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
 
     def validate_reason(self, value):
         if not value.strip():
-            raise serializers.ValidationError('Напишите причину посещения.')
+            raise serializers.ValidationError(_('Напишите причину посещения.'))
         return value.strip()
 
     def validate(self, attrs):
@@ -69,33 +70,34 @@ class AppointmentSerializer(serializers.ModelSerializer):
 
         # 1. Врач должен вести приём
         if not doctor.is_active:
-            raise serializers.ValidationError({'doctor': 'Этот врач сейчас не ведёт приём.'})
+            raise serializers.ValidationError({'doctor': _('Этот врач сейчас не ведёт приём.')})
 
         # 2. Нельзя записаться в прошлое и слишком далеко вперёд
         today = timezone.localdate()
         if day < today:
-            raise serializers.ValidationError({'date': 'Нельзя записаться на прошедшую дату.'})
+            raise serializers.ValidationError({'date': _('Нельзя записаться на прошедшую дату.')})
         if day > today + timedelta(days=settings.APPOINTMENT_DAYS_AHEAD):
             raise serializers.ValidationError(
-                {'date': f'Записаться можно не дальше чем на {settings.APPOINTMENT_DAYS_AHEAD} дней вперёд.'})
+                {'date': _('Записаться можно не дальше чем на %(days)s дней вперёд.')
+                 % {'days': settings.APPOINTMENT_DAYS_AHEAD}})
 
         # 3. Время должно совпадать с одним из слотов врача (рабочие часы, шаг 30 минут)
         day_slots = get_day_slots(doctor, day)
         if not day_slots:
-            raise serializers.ValidationError({'date': 'В этот день клиника не работает.'})
+            raise serializers.ValidationError({'date': _('В этот день клиника не работает.')})
         if time not in day_slots:
             raise serializers.ValidationError(
-                {'time': f'Врач принимает с {doctor.work_start:%H:%M} до {doctor.work_end:%H:%M}, '
-                         f'выберите время из списка свободных.'})
+                {'time': _('Врач принимает с %(start)s до %(end)s, выберите время из списка свободных.')
+                 % {'start': f'{doctor.work_start:%H:%M}', 'end': f'{doctor.work_end:%H:%M}'}})
 
         # 4. Сегодня нельзя выбрать время, которое уже прошло
         now = timezone.localtime()
         if day == now.date() and time <= now.time():
-            raise serializers.ValidationError({'time': 'Это время уже прошло.'})
+            raise serializers.ValidationError({'time': _('Это время уже прошло.')})
 
         # 5. Время не должно быть занято другим пациентом
         if time in get_busy_times(doctor, day, exclude_id):
-            raise serializers.ValidationError({'time': 'Это время уже занято, выберите другое.'})
+            raise serializers.ValidationError({'time': _('Это время уже занято, выберите другое.')})
 
         # 6. У пациента не может быть двух приёмов в одно время
         patient = self.instance.patient if self.instance else self.context['request'].user
@@ -103,6 +105,6 @@ class AppointmentSerializer(serializers.ModelSerializer):
         if exclude_id:
             same_time = same_time.exclude(id=exclude_id)
         if same_time.exists():
-            raise serializers.ValidationError({'time': 'У вас уже есть запись на это время.'})
+            raise serializers.ValidationError({'time': _('У вас уже есть запись на это время.')})
 
         return attrs
