@@ -1,6 +1,9 @@
 """
 Главный роутинг проекта.
 
+Страницы сайта (приложение pages, шаблоны в client/templates):
+    /  /doctors/  /booking/  /events/  /promotions/  /album/  /login/  /register/  /cabinet/
+
 Все адреса API начинаются с /api/v1/ и разбиты по приложениям:
     /api/v1/                   - список всех разделов                       (core)
     /api/v1/auth/...           - регистрация, вход (JWT), личный кабинет   (accounts)
@@ -20,13 +23,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import RedirectView
 
 from core.views import ApiRootView
 
 urlpatterns = [
-    # главная страница сервера сразу ведёт на список разделов API
-    path('', RedirectView.as_view(url='/api/v1/', permanent=False)),
+    # страницы сайта: главная, врачи, запись, события, акции, альбом, вход, регистрация, кабинет
+    path('', include('pages.urls')),
+
     path('api/v1/', ApiRootView.as_view(), name='api-root'),
 
     # смена языка (set_language), как в проекте AutoSalon

@@ -1,6 +1,6 @@
 /**
  * Личный кабинет пациента.
- *  - предстоящие приёмы: перенести (booking.html?edit=) или отменить (DELETE)
+ *  - предстоящие приёмы: перенести (/booking/?edit=) или отменить (DELETE)
  *  - история посещений: поставить оценку (POST) или изменить её (PATCH)
  *  - мои данные: изменить профиль (PUT /api/v1/auth/me/)
  */
@@ -39,7 +39,7 @@ function handleError(error) {
 function openTab(name) {
     document.querySelectorAll('.tab').forEach(tab => tab.classList.toggle('active', tab.dataset.tab === name));
     document.querySelectorAll('[data-panel]').forEach(panel => panel.classList.toggle('hidden', panel.dataset.panel !== name));
-    // запоминаем вкладку в адресе: cabinet.html#history
+    // запоминаем вкладку в адресе: /cabinet/#history
     history.replaceState(null, '', `#${name}`);
 }
 
@@ -98,7 +98,7 @@ async function loadUpcoming(page = upcomingPage) {
         const data = await api.get(`/appointments/upcoming/?page=${page}`);
         upcomingList.innerHTML = data.results.length
             ? data.results.map(appointmentCard).join('')
-            : `<div class="empty">${t('У вас нет предстоящих приёмов.')} <a href="booking.html">${t('Записаться')}</a></div>`;
+            : `<div class="empty">${t('У вас нет предстоящих приёмов.')} <a href="/booking/">${t('Записаться')}</a></div>`;
         renderPagination(document.getElementById('upcoming-pagination'), data, loadUpcoming);
     } catch (error) {
         handleError(error);
@@ -197,7 +197,7 @@ historyList.addEventListener('submit', async event => {
 // ---------------------------------------- ЗАПУСК ----------------------------------------
 
 async function start() {
-    // вкладка из адреса (cabinet.html#history), по умолчанию - предстоящие приёмы
+    // вкладка из адреса (/cabinet/#history), по умолчанию - предстоящие приёмы
     const tab = window.location.hash.slice(1);
     openTab(['upcoming', 'history', 'profile'].includes(tab) ? tab : 'upcoming');
 

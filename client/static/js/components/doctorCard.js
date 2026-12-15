@@ -39,7 +39,7 @@ export function doctorCard(doctor, { showDescription = true } = {}) {
                 ${showDescription && doctor.description
                     ? `<p class="doctor-about">${escapeHtml(doctor.description)}</p>` : ''}
                 <div class="card-actions">
-                    <a class="btn btn-small" href="booking.html?doctor=${doctor.id}">${t('Записаться')}</a>
+                    <a class="btn btn-small" href="/booking/?doctor=${doctor.id}">${t('Записаться')}</a>
                 </div>
             </div>
         </article>`;

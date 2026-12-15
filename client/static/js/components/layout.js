@@ -33,6 +33,6 @@ export function initPage({ auth = false } = {}) {
 
 /** Отправить на страницу входа, а после входа вернуть обратно */
 export function redirectToLogin() {
-    const page = window.location.pathname.split('/').pop() + window.location.search;
-    window.location.href = `login.html?next=${encodeURIComponent(page)}`;
+    const page = window.location.pathname + window.location.search;   // например /booking/?doctor=3
+    window.location.href = `/login/?next=${encodeURIComponent(page)}`;
 }

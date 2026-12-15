@@ -1,9 +1,9 @@
 /**
  * Запись на приём и перенос записи.
  *
- * booking.html             - новая запись              (POST  /api/v1/appointments/)
- * booking.html?doctor=3    - новая запись к врачу №3
- * booking.html?edit=15     - перенос записи №15        (PATCH /api/v1/appointments/15/)
+ * /booking/             - новая запись              (POST  /api/v1/appointments/)
+ * /booking/?doctor=3    - новая запись к врачу №3
+ * /booking/?edit=15     - перенос записи №15        (PATCH /api/v1/appointments/15/)
  *
  * Порядок: выбрать врача -> выбрать дату -> сервер отдаёт свободное время -> выбрать время -> причина.
  */
@@ -126,7 +126,7 @@ async function loadAppointmentForEdit() {
     editing = await api.get(`/appointments/${editId}/`);
     if (editing.is_past) {
         setFlash(t('Прошедший приём перенести нельзя.'), 'error');
-        window.location.href = 'cabinet.html';
+        window.location.href = '/cabinet/';
         return;
     }
 
@@ -172,7 +172,7 @@ form.addEventListener('submit', async event => {
             await api.post('/appointments/', data);
             setFlash(t('Вы записаны на приём! Запись появилась в личном кабинете.'));
         }
-        window.location.href = 'cabinet.html';
+        window.location.href = '/cabinet/';
     } catch (error) {
         if (error.status === 401) return redirectToLogin();
         showFormErrors(form, error);

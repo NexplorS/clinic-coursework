@@ -37,5 +37,5 @@ export async function register(data) {
 /** Выход: удаляем токены и возвращаемся на главную */
 export function logout() {
     clearTokens();
-    window.location.href = 'index.html';
+    window.location.href = '/';
 }

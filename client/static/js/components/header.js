@@ -9,17 +9,17 @@ import { escapeHtml } from '../utils.js';
 import { enableThemeButton, themeButtonHtml } from './theme.js';
 
 const LINKS = [
-    { href: 'index.html', text: 'Главная' },
-    { href: 'doctors.html', text: 'Врачи' },
-    { href: 'booking.html', text: 'Записаться' },
-    { href: 'events.html', text: 'События' },
-    { href: 'promotions.html', text: 'Акции' },
-    { href: 'album.html', text: 'Альбом' },
+    { href: '/', text: 'Главная' },
+    { href: '/doctors/', text: 'Врачи' },
+    { href: '/booking/', text: 'Записаться' },
+    { href: '/events/', text: 'События' },
+    { href: '/promotions/', text: 'Акции' },
+    { href: '/album/', text: 'Альбом' },
 ];
 
-/** Имя текущей страницы: '/client/doctors.html' -> 'doctors.html' */
+/** Адрес текущей страницы, например '/doctors/' (маршруты страниц - в drf_test_coursework/pages/urls.py) */
 function currentPage() {
-    return window.location.pathname.split('/').pop() || 'index.html';
+    return window.location.pathname;
 }
 
 /** Выпадающий список RU / UZ / EN (как в шапке проекта AutoSalon) */
@@ -33,14 +33,14 @@ function languageSelect() {
 function userBlock() {
     if (!isLoggedIn()) {
         return `
-            <a class="btn btn-outline btn-small" href="login.html">${t('Вход')}</a>
-            <a class="btn btn-small" href="register.html">${t('Регистрация')}</a>`;
+            <a class="btn btn-outline btn-small" href="/login/">${t('Вход')}</a>
+            <a class="btn btn-small" href="/register/">${t('Регистрация')}</a>`;
     }
 
     const user = currentUser();
     const name = user ? (user.first_name || user.username) : t('Кабинет');
     return `
-        <a class="btn btn-outline btn-small" href="cabinet.html">👤 ${escapeHtml(name)}</a>
+        <a class="btn btn-outline btn-small" href="/cabinet/">👤 ${escapeHtml(name)}</a>
         <button class="btn btn-danger btn-small" id="logout-btn" type="button">${t('Выйти')}</button>`;
 }
 
@@ -55,7 +55,7 @@ export function renderHeader() {
     header.className = 'site-header';
     header.innerHTML = `
         <div class="container">
-            <a class="logo" href="index.html"><span class="logo-mark">✚</span>${t(CLINIC_NAME)}</a>
+            <a class="logo" href="/"><span class="logo-mark">✚</span>${t(CLINIC_NAME)}</a>
             <button class="menu-toggle" type="button" aria-label="${t('Меню')}">☰</button>
             <nav class="nav">${links}</nav>
             <div class="header-tools">${languageSelect()}${themeButtonHtml()}</div>

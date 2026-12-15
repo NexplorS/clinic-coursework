@@ -1,10 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Запись на приём</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 <header id="header"></header>
@@ -44,13 +45,13 @@
         </div>
 
         <button class="btn" type="submit" id="submit-btn" data-i18n>Записаться</button>
-        <a class="btn btn-outline" href="cabinet.html" data-i18n>Отмена</a>
+        <a class="btn btn-outline" href="{% url 'pages:cabinet' %}" data-i18n>Отмена</a>
     </form>
 </main>
 
 <footer id="footer"></footer>
 
 <!-- type="module" позволяет использовать import/export между файлами -->
-<script type="module" src="js/pages/booking.js"></script>
+<script type="module" src="{% static 'js/pages/booking.js' %}"></script>
 </body>
 </html>

@@ -1,10 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Главная</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 <header id="header"></header>
@@ -16,8 +17,8 @@
             <p data-i18n>Опытные врачи, современное оборудование и онлайн-запись без очередей.
                Выберите врача, удобное время и опишите, что вас беспокоит.</p>
             <div class="hero-actions">
-                <a class="btn" href="booking.html" data-i18n>Записаться на приём</a>
-                <a class="btn btn-outline" href="doctors.html" data-i18n>Наши врачи</a>
+                <a class="btn" href="{% url 'pages:booking' %}" data-i18n>Записаться на приём</a>
+                <a class="btn btn-outline" href="{% url 'pages:doctors' %}" data-i18n>Наши врачи</a>
             </div>
         </div>
     </section>
@@ -35,17 +36,17 @@
         </section>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>События в клинике</h2><a href="events.html" data-i18n>Все события →</a></div>
+            <div class="section-header"><h2 data-i18n>События в клинике</h2><a href="{% url 'pages:events' %}" data-i18n>Все события →</a></div>
             <div class="grid" id="events"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>Акции</h2><a href="promotions.html" data-i18n>Все акции →</a></div>
+            <div class="section-header"><h2 data-i18n>Акции</h2><a href="{% url 'pages:promotions' %}" data-i18n>Все акции →</a></div>
             <div class="grid" id="promos"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>Наши врачи</h2><a href="doctors.html" data-i18n>Все врачи →</a></div>
+            <div class="section-header"><h2 data-i18n>Наши врачи</h2><a href="{% url 'pages:doctors' %}" data-i18n>Все врачи →</a></div>
             <div class="grid" id="doctors"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
     </div>
@@ -54,6 +55,6 @@
 <footer id="footer"></footer>
 
 <!-- type="module" позволяет использовать import/export между файлами -->
-<script type="module" src="js/pages/home.js"></script>
+<script type="module" src="{% static 'js/pages/home.js' %}"></script>
 </body>
 </html>

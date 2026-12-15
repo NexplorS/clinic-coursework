@@ -5,6 +5,7 @@
 берутся из файла .env, чтобы не хранить их в коде и на GitHub.
 Пример файла лежит рядом: .env.example
 """
+import mimetypes
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -15,6 +16,9 @@ load_dotenv()
 
 # Папка drf_test_coursework/
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Папка сайта client/ (рядом с drf_test_coursework): templates - HTML-страницы, static - CSS и JS
+CLIENT_DIR = BASE_DIR.parent / 'client'
 
 
 # ---------------------------------------- БЕЗОПАСНОСТЬ ----------------------------------------
@@ -54,6 +58,7 @@ INSTALLED_APPS = [
     'doctors.apps.DoctorsConfig',             # специальности и врачи
     'appointments.apps.AppointmentsConfig',   # записи на приём и оценки
     'content.apps.ContentConfig',             # доска объявлений и альбом клиники
+    'pages.apps.PagesConfig',                 # страницы сайта: /, /doctors/, /cabinet/ ...
 ]
 
 MIDDLEWARE = [
@@ -74,8 +79,9 @@ ROOT_URLCONF = 'clinic.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        # своя версия шаблона админки - с переключателем языка RU / UZ / EN
-        'DIRS': [BASE_DIR / 'templates'],
+        # templates - своя версия шаблона админки (переключатель языка RU / UZ / EN)
+        # client/templates - страницы сайта
+        'DIRS': [BASE_DIR / 'templates', CLIENT_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -142,6 +148,11 @@ USE_TZ = True
 # ---------------------------------------- СТАТИКА И ФАЙЛЫ ----------------------------------------
 
 STATIC_URL = 'static/'
+# CSS и JS сайта: client/static/css/style.css -> /static/css/style.css
+STATICFILES_DIRS = [CLIENT_DIR / 'static']
+
+# Windows иногда отдаёт .js как text/plain, и браузер не запускает модуль (type="module")
+mimetypes.add_type('text/javascript', '.js', True)
 
 # Загруженные картинки: фото врачей, альбом, объявления
 MEDIA_URL = '/media/'
@@ -151,8 +162,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # ---------------------------------------- CORS (origin) ----------------------------------------
-# Клиент (HTML + JS) открывается на другом порту, поэтому браузеру нужно
-# разрешение ходить к API. Здесь перечислены адреса, откуда можно делать запросы.
+# Наш сайт отдаёт тот же Django (http://127.0.0.1:8000), ему CORS не нужен.
+# Список нужен, если клиент открыть отдельно на другом порту: тогда браузеру
+# нужно разрешение ходить к API. Здесь перечислены адреса, откуда можно делать запросы.
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5500',      # Live Server (VS Code) / python -m http.server 5500

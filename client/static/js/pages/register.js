@@ -30,7 +30,7 @@ form.addEventListener('submit', async event => {
     try {
         await register(data);
         setFlash(t('Регистрация прошла успешно! Теперь можно записаться на приём.'));
-        window.location.href = 'cabinet.html';
+        window.location.href = '/cabinet/';
     } catch (error) {
         showFormErrors(form, error);
         button.disabled = false;

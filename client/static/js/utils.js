@@ -48,7 +48,7 @@ export function toIsoDate(date) {
     return `${date.getFullYear()}-${month}-${day}`;
 }
 
-/** Параметр из адресной строки: getParam('doctor') для booking.html?doctor=3 */
+/** Параметр из адресной строки: getParam('doctor') для /booking/?doctor=3 */
 export function getParam(name) {
     return new URLSearchParams(window.location.search).get(name);
 }

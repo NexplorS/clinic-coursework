@@ -43,6 +43,7 @@ async function refreshAccessToken() {
 
     const response = await fetch(`${API_URL}/auth/refresh/`, {
         method: 'POST',
+        credentials: 'omit',
         headers: { 'Content-Type': 'application/json', 'Accept-Language': getLanguage() },
         body: JSON.stringify({ refresh }),
     });
@@ -81,6 +82,9 @@ export async function request(path, { method = 'GET', body = null, auth = true, 
             method,
             headers,
             body: body ? JSON.stringify(body) : null,
+            // cookie не отправляем: сайт работает только по JWT-токену.
+            // Иначе вход в админку в этом же браузере мешал бы запросам сайта (проверка CSRF).
+            credentials: 'omit',
         });
     } catch {
         // сервер выключен или CORS не пустил запрос

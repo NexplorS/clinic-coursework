@@ -45,7 +45,7 @@ export function appointmentCard(appointment) {
 
     const actions = past ? reviewBlock(appointment) : `
         <div class="card-actions">
-            <a class="btn btn-outline btn-small" href="booking.html?edit=${appointment.id}">${t('Перенести')}</a>
+            <a class="btn btn-outline btn-small" href="/booking/?edit=${appointment.id}">${t('Перенести')}</a>
             <button class="btn btn-danger btn-small" type="button" data-cancel="${appointment.id}">${t('Отменить запись')}</button>
         </div>`;
 

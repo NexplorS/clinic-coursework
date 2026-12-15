@@ -10,7 +10,8 @@ import { clearFormErrors, getParam, showFormErrors } from '../utils.js';
 /** Куда перейти после входа. Разрешаем только наши страницы, чтобы нельзя было подсунуть чужой сайт. */
 function nextPage() {
     const next = getParam('next') || '';
-    return /^[a-z]+\.html(\?[\w=&-]*)?$/.test(next) ? next : 'cabinet.html';
+    // подходит '/', '/cabinet/', '/booking/?doctor=3'; не подходит '//чужой-сайт.com' и 'https://...'
+    return /^\/([a-z]+\/)?(\?[\w=&-]*)?$/.test(next) ? next : '/cabinet/';
 }
 
 if (isLoggedIn()) {
