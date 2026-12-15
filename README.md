@@ -43,14 +43,14 @@
 ```
 clinic_coursework/
 ├── drf_test_coursework/
-│   ├── clinic/            # настройки и главный роутинг проекта
+│   ├── clinic/            # настройки и urls.py — все адреса (path) сайта и API
 │   ├── core/              # стартовая страница API, общие permissions, пагинация,
 │   │                      # команды create_roles, seed_demo и compile_po
 │   ├── accounts/          # регистрация, личный кабинет, список пациентов
 │   ├── doctors/           # специальности и врачи, свободное время, отзывы о враче
 │   ├── appointments/      # записи на приём, история, оценки за приём, filters.py
 │   ├── content/           # доска объявлений (события, акции) и альбом
-│   ├── pages/             # страницы сайта: маршруты и функции render(шаблон)
+│   ├── pages/             # страницы сайта: функции render(шаблон)
 │   ├── locale/            # переводы: ru, uz, en (django.po и скомпилированный django.mo)
 │   ├── templates/admin/   # шапка админки с выбором языка
 │   ├── manage.py
@@ -124,7 +124,7 @@ API: http://127.0.0.1:8000/api/v1/ — список всех адресов.
 | `/register/` | `register.html` | регистрация |
 | `/cabinet/` | `cabinet.html` | личный кабинет |
 
-Маршруты — `drf_test_coursework/pages/urls.py`, шаблоны — `client/templates`, CSS и JS — `client/static`
+Маршруты — `drf_test_coursework/clinic/urls.py`, функции страниц — `pages/views.py`, шаблоны — `client/templates`, CSS и JS — `client/static`
 (подключены в `settings.py`: `TEMPLATES['DIRS']` и `STATICFILES_DIRS`).
 Данные страница загружает сама из `/api/v1/`. Если клиент открыть с другого адреса, этот адрес нужно добавить в `CORS_ALLOWED_ORIGINS`.
 
@@ -156,7 +156,7 @@ python manage.py test
 
 ## API
 
-Все адреса начинаются с `http://127.0.0.1:8000/api/v1/`.
+Все адреса начинаются с `http://127.0.0.1:8000/api/v1/` и прописаны в `clinic/urls.py` через `path()`, как на уроках: для каждого адреса свой класс view (`APIView` или `generics`), роутеры не используются.
 Для закрытых адресов нужен заголовок `Authorization: Bearer <access-токен>`.
 Язык ответа (сообщения об ошибках, названия полей) выбирается заголовком `Accept-Language: ru | uz | en`.
 

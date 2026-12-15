@@ -1,6 +1,6 @@
 from django.db.models import Count
-from rest_framework import generics, viewsets
-from rest_framework.decorators import action
+from rest_framework import generics
+from rest_framework.generics import get_object_or_404
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from appointments.models import Appointment
@@ -39,14 +39,20 @@ class MeView(generics.RetrieveUpdateAPIView):
 
 # ---------------------------------------- ПАЦИЕНТЫ (ДЛЯ АДМИНИСТРАТОРА) ----------------------------------------
 
-class PatientViewSet(viewsets.ReadOnlyModelViewSet):
+def get_patients():
+    """Все пациенты клиники и число их записей. Сотрудники клиники - не пациенты, их не показываем."""
+    return (PatientProfile.objects
+            .filter(user__is_staff=False)
+            .select_related('user')
+            .annotate(appointments_count=Count('user__appointments'))
+            .order_by('user__last_name', 'user__first_name'))
+
+
+class PatientListView(generics.ListAPIView):
     """
-    Список пациентов клиники - только для сотрудников с правом accounts.view_patientprofile.
-    GET /api/v1/patients/                    - все пациенты
+    GET /api/v1/patients/                    - все пациенты (сотрудник с правом accounts.view_patientprofile)
         ?search=Иванов                       - поиск по фамилии, имени, логину, телефону
         ?ordering=-appointments_count        - сортировка (по фамилии или числу записей)
-    GET /api/v1/patients/{id}/               - один пациент
-    GET /api/v1/patients/{id}/appointments/  - история посещений пациента
     """
     serializer_class = PatientSerializer
     permission_classes = [StaffModelPermissions]
@@ -55,21 +61,28 @@ class PatientViewSet(viewsets.ReadOnlyModelViewSet):
     ordering_fields = ['user__last_name', 'appointments_count']
 
     def get_queryset(self):
-        # сотрудники клиники - не пациенты, их в списке не показываем
-        return (PatientProfile.objects
-                .filter(user__is_staff=False)
-                .select_related('user')
-                .annotate(appointments_count=Count('user__appointments'))
-                .order_by('user__last_name', 'user__first_name'))
+        return get_patients()
 
-    @action(detail=True, methods=['get'])
-    def appointments(self, request, pk=None):
-        """История посещений конкретного пациента (с оценками, если они есть)."""
-        patient = self.get_object()
-        queryset = (Appointment.objects
-                    .filter(patient=patient.user)
-                    .select_related('doctor__specialty', 'patient', 'review'))
 
-        page = self.paginate_queryset(queryset)
-        serializer = AppointmentSerializer(page, many=True, context=self.get_serializer_context())
-        return self.get_paginated_response(serializer.data)
+class PatientDetailView(generics.RetrieveAPIView):
+    """GET /api/v1/patients/{id}/ - один пациент."""
+    serializer_class = PatientSerializer
+    permission_classes = [StaffModelPermissions]
+
+    def get_queryset(self):
+        return get_patients()
+
+
+class PatientAppointmentsView(generics.ListAPIView):
+    """
+    GET /api/v1/patients/{id}/appointments/ - история посещений пациента (с оценками, если они есть).
+    Нужно право просмотра записей: appointments.view_appointment.
+    """
+    serializer_class = AppointmentSerializer
+    permission_classes = [StaffModelPermissions]
+
+    def get_queryset(self):
+        patient = get_object_or_404(get_patients(), pk=self.kwargs['pk'])
+        return (Appointment.objects
+                .filter(patient=patient.user)
+                .select_related('doctor__specialty', 'patient', 'review'))

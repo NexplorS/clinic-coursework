@@ -4,6 +4,7 @@
 Django отдаёт только HTML-шаблон страницы (папка client/templates).
 Данные (врачи, записи, объявления) страница загружает сама из API /api/v1/ через fetch,
 а вход пациента проверяет JavaScript по JWT-токену.
+Маршруты страниц (path) - в clinic/urls.py, рядом с адресами API.
 """
 from django.shortcuts import render
 

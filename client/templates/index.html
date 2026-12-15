@@ -17,8 +17,8 @@
             <p data-i18n>Опытные врачи, современное оборудование и онлайн-запись без очередей.
                Выберите врача, удобное время и опишите, что вас беспокоит.</p>
             <div class="hero-actions">
-                <a class="btn" href="{% url 'pages:booking' %}" data-i18n>Записаться на приём</a>
-                <a class="btn btn-outline" href="{% url 'pages:doctors' %}" data-i18n>Наши врачи</a>
+                <a class="btn" href="{% url 'booking' %}" data-i18n>Записаться на приём</a>
+                <a class="btn btn-outline" href="{% url 'doctors' %}" data-i18n>Наши врачи</a>
             </div>
         </div>
     </section>
@@ -36,17 +36,17 @@
         </section>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>События в клинике</h2><a href="{% url 'pages:events' %}" data-i18n>Все события →</a></div>
+            <div class="section-header"><h2 data-i18n>События в клинике</h2><a href="{% url 'events' %}" data-i18n>Все события →</a></div>
             <div class="grid" id="events"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>Акции</h2><a href="{% url 'pages:promotions' %}" data-i18n>Все акции →</a></div>
+            <div class="section-header"><h2 data-i18n>Акции</h2><a href="{% url 'promotions' %}" data-i18n>Все акции →</a></div>
             <div class="grid" id="promos"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>Наши врачи</h2><a href="{% url 'pages:doctors' %}" data-i18n>Все врачи →</a></div>
+            <div class="section-header"><h2 data-i18n>Наши врачи</h2><a href="{% url 'doctors' %}" data-i18n>Все врачи →</a></div>
             <div class="grid" id="doctors"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
     </div>

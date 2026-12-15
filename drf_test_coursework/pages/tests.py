@@ -23,13 +23,13 @@ class PagesTests(TestCase):
     def test_every_page_opens(self):
         for name, template in PAGES.items():
             with self.subTest(page=name):
-                response = self.client.get(reverse(f'pages:{name}'))
+                response = self.client.get(reverse(name))
                 self.assertEqual(response.status_code, 200)
                 self.assertTemplateUsed(response, template)
                 self.assertContains(response, '/static/css/style.css')
 
     def test_home_is_site_root(self):
-        self.assertEqual(reverse('pages:home'), '/')
+        self.assertEqual(reverse('home'), '/')
         self.assertContains(self.client.get('/'), '/static/js/pages/home.js')
 
     def test_static_files_are_found(self):

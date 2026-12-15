@@ -17,7 +17,7 @@ const LINKS = [
     { href: '/album/', text: 'Альбом' },
 ];
 
-/** Адрес текущей страницы, например '/doctors/' (маршруты страниц - в drf_test_coursework/pages/urls.py) */
+/** Адрес текущей страницы, например '/doctors/' (маршруты страниц - в drf_test_coursework/clinic/urls.py) */
 function currentPage() {
     return window.location.pathname;
 }
