@@ -391,3 +391,25 @@ msgstr "Language"
 #: pages/apps.py
 msgid "Страницы сайта"
 msgstr "Site pages"
+
+#: core/views.py
+msgid "Вход временно заблокирован"
+msgstr "Login temporarily blocked"
+
+#: templates/admin/lockout.html
+#, python-format
+msgid "Слишком много неверных попыток входа (%(failure_limit)s подряд)."
+msgstr "Too many failed login attempts (%(failure_limit)s in a row)."
+
+#: templates/admin/lockout.html
+#, python-format
+msgid "Вход в админ-панель с вашего IP-адреса закрыт. Попробуйте снова через %(cooloff_hours)s ч."
+msgstr "Admin panel login from your IP address is blocked. Try again in %(cooloff_hours)s h."
+
+#: templates/404.html
+msgid "Страница не найдена"
+msgstr "Page not found"
+
+#: templates/404.html
+msgid "На главную"
+msgstr "Go to the home page"

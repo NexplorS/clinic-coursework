@@ -1,3 +1,6 @@
+from django.conf import settings
+from django.contrib import admin
+from django.shortcuts import render
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 from rest_framework.permissions import AllowAny
@@ -34,3 +37,26 @@ class ApiRootView(APIView):
             'announcements': link('api_announcements'),
             'album': link('api_album'),
         })
+
+
+def admin_lockout(request, response, credentials):
+    """
+    Страница «Вход временно заблокирован» (django-axes, настройка AXES_LOCKOUT_CALLABLE).
+    Axes вызывает её, когда с одного IP-адреса ввели неверный пароль в админку
+    AXES_FAILURE_LIMIT раз подряд. Страница в оформлении админки, код ответа 429.
+    """
+    context = {
+        **admin.site.each_context(request),   # шапка админки: название, выбор языка
+        'title': _('Вход временно заблокирован'),
+        'failure_limit': settings.AXES_FAILURE_LIMIT,
+        'cooloff_hours': settings.AXES_COOLOFF_TIME,
+    }
+    return render(request, 'admin/lockout.html', context, status=429)
+
+
+def not_found(request, *args, **kwargs):
+    """
+    Обычная страница 404 (templates/404.html).
+    На неё ведёт старый адрес /admin/ - админка спрятана по секретному адресу SECRET_ADMIN_URL.
+    """
+    return render(request, '404.html', status=404)

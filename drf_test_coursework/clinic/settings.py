@@ -12,7 +12,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# override=True: значения из .env важнее старых переменных окружения - иначе сервер после
+# автоперезапуска продолжал бы работать со старыми значениями, пока его не остановишь вручную
+load_dotenv(override=True)
 
 # Папка drf_test_coursework/
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -36,6 +38,21 @@ ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 # Адрес админ-панели берём из .env, чтобы его нельзя было просто угадать (/admin/)
 ADMIN_URL = os.getenv('SECRET_ADMIN_URL', 'admin')
 
+# ---------- Защита админ-панели (django-axes) ----------
+# Axes считает неверные пароли при входе в админку. После 5 ошибок подряд с одного IP-адреса
+# вход в админку с этого адреса закрывается на 1 час (страница core/views.py -> admin_lockout).
+# Снять блокировку сразу: python manage.py axes_reset
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',         # сначала проверка: не заблокирован ли вход
+    'django.contrib.auth.backends.ModelBackend',   # обычная проверка логина и пароля
+]
+AXES_ONLY_ADMIN_SITE = True          # считаем только вход в админку (сайт входит по JWT)
+AXES_FAILURE_LIMIT = 5               # сколько неверных паролей подряд можно ввести
+AXES_LOCKOUT_PARAMETERS = ['ip_address']   # блокируем IP-адрес, с которого подбирают пароль
+AXES_COOLOFF_TIME = 1                # на сколько часов закрывается вход
+AXES_RESET_ON_SUCCESS = True         # удачный вход обнуляет счётчик ошибок
+AXES_LOCKOUT_CALLABLE = 'core.views.admin_lockout'   # страница блокировки в оформлении админки
+
 
 # ---------------------------------------- ПРИЛОЖЕНИЯ ----------------------------------------
 
@@ -44,6 +61,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'django_filters',
+    'axes',                                   # защита админки от подбора пароля
 
     # pages стоит раньше django.contrib.staticfiles: его команда runserver заменяет стандартную
     # и отдаёт CSS/JS без кэша (см. pages/management/commands/runserver.py)
@@ -75,6 +93,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'axes.middleware.AxesMiddleware',         # django-axes: показывает страницу блокировки (стоит последним)
 ]
 
 ROOT_URLCONF = 'clinic.urls'
@@ -153,6 +172,12 @@ USE_TZ = True
 STATIC_URL = 'static/'
 # CSS и JS сайта: client/static/css/style.css -> /static/css/style.css
 STATICFILES_DIRS = [CLIENT_DIR / 'static']
+
+# {% static %} добавляет к адресу ?v=<время изменения файла>, чтобы браузер не брал старый CSS из кэша
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'pages.storage.VersionedStaticFilesStorage'},
+}
 
 # Windows иногда отдаёт .js как text/plain, и браузер не запускает модуль (type="module")
 mimetypes.add_type('text/javascript', '.js', True)

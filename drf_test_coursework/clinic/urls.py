@@ -16,13 +16,14 @@ API - все адреса начинаются с /api/v1/:
     /api/v1/album/...            - альбом клиники                            (content)
 
 <int:pk> - номер объекта в адресе, например /api/v1/doctors/3/ -> pk=3
-Админ-панель открывается на трёх языках: /ru/admin/, /uz/admin/, /en/admin/
+Админ-панель спрятана по секретному адресу из .env (SECRET_ADMIN_URL), на трёх языках:
+/ru/<адрес>/, /uz/<адрес>/, /en/<адрес>/. Старый /admin/ отдаёт 404.
 """
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
 from django.utils.translation import gettext_lazy as _
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
@@ -89,10 +90,16 @@ urlpatterns = [
     path('api/v1/album/<int:pk>/', content_views.AlbumDetailView.as_view()),
 ]
 
-# Админка с языком в адресе: /ru/admin/, /uz/admin/, /en/admin/
+# Админка с языком в адресе: /ru/<SECRET_ADMIN_URL>/, /uz/.../, /en/.../ (адрес - в .env)
 urlpatterns += i18n_patterns(
     path(f'{settings.ADMIN_URL}/', admin.site.urls),
 )
+
+# Админка спрятана: старый адрес /admin/ (и /ru/admin/ ...) отдаёт обычную страницу 404.
+# Без этого при DEBUG=True Django показал бы отладочную 404 со списком всех адресов - и секретным тоже.
+if settings.ADMIN_URL != 'admin':
+    languages = '|'.join(code for code, name in settings.LANGUAGES)
+    urlpatterns += [re_path(rf'^(?:(?:{languages})/)?admin(?:/|$)', core_views.not_found)]
 
 # в режиме разработки Django сам раздаёт загруженные картинки
 if settings.DEBUG:

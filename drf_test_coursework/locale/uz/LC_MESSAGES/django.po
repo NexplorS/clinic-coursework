@@ -953,3 +953,25 @@ msgstr[0] "Parolingiz kamida %(min_length)d ta belgidan iborat boʻlishi kerak."
 #: pages/apps.py
 msgid "Страницы сайта"
 msgstr "Sayt sahifalari"
+
+#: core/views.py
+msgid "Вход временно заблокирован"
+msgstr "Kirish vaqtincha bloklangan"
+
+#: templates/admin/lockout.html
+#, python-format
+msgid "Слишком много неверных попыток входа (%(failure_limit)s подряд)."
+msgstr "Notoʻgʻri kirish urinishlari juda koʻp (ketma-ket %(failure_limit)s ta)."
+
+#: templates/admin/lockout.html
+#, python-format
+msgid "Вход в админ-панель с вашего IP-адреса закрыт. Попробуйте снова через %(cooloff_hours)s ч."
+msgstr "IP-manzilingizdan admin panelga kirish yopildi. %(cooloff_hours)s soatdan keyin qayta urinib koʻring."
+
+#: templates/404.html
+msgid "Страница не найдена"
+msgstr "Sahifa topilmadi"
+
+#: templates/404.html
+msgid "На главную"
+msgstr "Bosh sahifaga"

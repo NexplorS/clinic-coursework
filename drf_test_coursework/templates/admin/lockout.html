@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% comment %}
+    Страница блокировки входа в админку (django-axes): core/views.py -> admin_lockout.
+    Показывается после AXES_FAILURE_LIMIT неверных паролей подряд с одного IP-адреса.
+{% endcomment %}
+
+{% block breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block usertools %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <p class="errornote">
+        {% blocktranslate %}Слишком много неверных попыток входа ({{ failure_limit }} подряд).{% endblocktranslate %}
+    </p>
+    <p>{% blocktranslate %}Вход в админ-панель с вашего IP-адреса закрыт. Попробуйте снова через {{ cooloff_hours }} ч.{% endblocktranslate %}</p>
+</div>
+{% endblock %}

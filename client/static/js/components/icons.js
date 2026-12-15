@@ -17,7 +17,8 @@ const PATHS = {
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
 };
 
+/** width и height прямо в разметке: иконка остаётся маленькой, даже если CSS ещё не загрузился */
 export function icon(name) {
-    return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+    return `<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name]}</svg>`;
 }

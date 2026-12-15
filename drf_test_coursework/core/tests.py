@@ -2,17 +2,22 @@
 Тесты мультиязычности.
 Клиент отправляет заголовок Accept-Language (ru / uz / en),
 и API отвечает на этом языке: и наши сообщения, и сообщения DRF.
+
+И тесты защиты админ-панели: django-axes и спрятанный адрес.
 """
 from datetime import timedelta
+from unittest import skipIf
 
+from axes.utils import reset
 from django.conf import settings
+from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
 from content.models import Announcement
-from .testing import make_doctor, make_patient
+from .testing import PASSWORD, make_doctor, make_patient
 
 
 class LanguageTests(APITestCase):
@@ -73,3 +78,44 @@ class ApiRootTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         for section in ['doctors', 'appointments', 'announcements', 'album', 'patients']:
             self.assertIn(section, response.data)
+
+
+class AdminProtectionTests(APITestCase):
+    """django-axes: блокировка после неверных паролей в админку; старый адрес /admin/ - 404."""
+
+    def setUp(self):
+        User.objects.create_superuser('boss', password=PASSWORD)
+        self.login_url = f'/ru/{settings.ADMIN_URL}/login/'
+
+    def admin_login(self, password):
+        return self.client.post(self.login_url, {'username': 'boss', 'password': password})
+
+    def test_admin_login_works(self):
+        self.assertEqual(self.admin_login(PASSWORD).status_code, status.HTTP_302_FOUND)
+
+    def test_lockout_after_wrong_passwords(self):
+        for _ in range(settings.AXES_FAILURE_LIMIT - 1):
+            self.assertEqual(self.admin_login('wrong').status_code, status.HTTP_200_OK)   # форма с ошибкой
+        # 5-я ошибка подряд - вход закрыт, даже с правильным паролем
+        self.assertEqual(self.admin_login('wrong').status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+        response = self.admin_login(PASSWORD)
+        self.assertContains(response, 'Вход временно заблокирован', status_code=status.HTTP_429_TOO_MANY_REQUESTS)
+
+        reset()   # снять блокировку - то же, что команда python manage.py axes_reset
+        self.assertEqual(self.admin_login(PASSWORD).status_code, status.HTTP_302_FOUND)
+
+    def test_site_login_is_not_locked(self):
+        make_patient('anna')
+        for _ in range(settings.AXES_FAILURE_LIMIT + 1):
+            response = self.client.post('/api/v1/auth/login/', {'username': 'anna', 'password': 'wrong'})
+            self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        response = self.client.post('/api/v1/auth/login/', {'username': 'anna', 'password': PASSWORD})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    @skipIf(settings.ADMIN_URL == 'admin', 'в .env не задан секретный SECRET_ADMIN_URL')
+    def test_old_admin_address_is_not_found(self):
+        for url in ['/admin/', '/ru/admin/', '/en/admin/login/']:
+            with self.subTest(url=url):
+                response = self.client.get(url, follow=True)   # /admin/ сначала перекидывает на /ru/admin/
+                self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+                self.assertNotContains(response, settings.ADMIN_URL, status_code=status.HTTP_404_NOT_FOUND)
