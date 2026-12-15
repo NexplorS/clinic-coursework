@@ -25,11 +25,11 @@ export function doctorCard(doctor, { showDescription = true } = {}) {
         : '<div class="doctor-photo"></div>';
 
     return `
-        <article class="card">
+        <article class="doctor">
             ${photo}
-            <div class="card-body">
-                <h3>${escapeHtml(doctor.full_name)}</h3>
+            <div class="doctor-body">
                 <div class="doctor-specialty">${escapeHtml(doctor.specialty_name)}</div>
+                <h3 class="doctor-name">${escapeHtml(doctor.full_name)}</h3>
                 <div class="doctor-meta">
                     ${t('Стаж')} ${tCount(doctor.experience, 'год', 'года', 'лет')}
                     ${doctor.cabinet ? ` · ${t('кабинет')} ${escapeHtml(doctor.cabinet)}` : ''}

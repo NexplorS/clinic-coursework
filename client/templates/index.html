@@ -11,19 +11,18 @@
 <header id="header"></header>
 
 <main>
-    <section class="hero">
-        <div class="container">
+    <div class="container page">
+        <section class="hero">
+            <p class="eyebrow" data-i18n>Многопрофильная клиника для взрослых и детей</p>
             <h1 data-i18n>Забота о здоровье всей семьи</h1>
-            <p data-i18n>Опытные врачи, современное оборудование и онлайн-запись без очередей.
+            <p class="lead" data-i18n>Опытные врачи, современное оборудование и онлайн-запись без очередей.
                Выберите врача, удобное время и опишите, что вас беспокоит.</p>
             <div class="hero-actions">
                 <a class="btn" href="{% url 'booking' %}" data-i18n>Записаться на приём</a>
                 <a class="btn btn-outline" href="{% url 'doctors' %}" data-i18n>Наши врачи</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="container page">
         <div class="info-strip">
             <div class="info-item"><strong data-i18n>Пн–Сб, 8:00 – 20:00</strong><span data-i18n>Без перерыва на обед</span></div>
             <div class="info-item"><strong id="doctors-count" data-i18n>Врачи клиники</strong><span data-i18n>Терапевты, стоматологи, кардиологи и другие</span></div>
@@ -31,24 +30,26 @@
         </div>
 
         <section class="section">
-            <div class="section-header"><h2 data-i18n>Объявления</h2></div>
-            <div class="grid" id="news"><p class="loading" data-i18n>Загрузка…</p></div>
-        </section>
-
-        <section class="section">
-            <div class="section-header"><h2 data-i18n>События в клинике</h2><a href="{% url 'events' %}" data-i18n>Все события →</a></div>
-            <div class="grid" id="events"><p class="loading" data-i18n>Загрузка…</p></div>
-        </section>
-
-        <section class="section">
-            <div class="section-header"><h2 data-i18n>Акции</h2><a href="{% url 'promotions' %}" data-i18n>Все акции →</a></div>
-            <div class="grid" id="promos"><p class="loading" data-i18n>Загрузка…</p></div>
-        </section>
-
-        <section class="section">
             <div class="section-header"><h2 data-i18n>Наши врачи</h2><a href="{% url 'doctors' %}" data-i18n>Все врачи →</a></div>
-            <div class="grid" id="doctors"><p class="loading" data-i18n>Загрузка…</p></div>
+            <div class="doctor-list" id="doctors"><p class="loading" data-i18n>Загрузка…</p></div>
         </section>
+
+        <section class="section">
+            <div class="section-header"><h2 data-i18n>Объявления</h2></div>
+            <div class="post-grid" id="news"><p class="loading" data-i18n>Загрузка…</p></div>
+        </section>
+
+        <div class="two-columns">
+            <section class="section">
+                <div class="section-header"><h2 data-i18n>События в клинике</h2><a href="{% url 'events' %}" data-i18n>Все события →</a></div>
+                <div class="post-list" id="events"><p class="loading" data-i18n>Загрузка…</p></div>
+            </section>
+
+            <section class="section">
+                <div class="section-header"><h2 data-i18n>Акции</h2><a href="{% url 'promotions' %}" data-i18n>Все акции →</a></div>
+                <div class="post-list" id="promos"><p class="loading" data-i18n>Загрузка…</p></div>
+            </section>
+        </div>
     </div>
 </main>
 

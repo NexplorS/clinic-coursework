@@ -7,7 +7,7 @@ import { escapeHtml, formatDate } from '../utils.js';
 /** Строка с датами - зависит от вида записи */
 function dateLine(post) {
     if (post.kind === 'event' && post.date) {
-        return `📅 ${formatDate(post.date)}`;
+        return formatDate(post.date);
     }
     if (post.kind === 'promo') {
         if (post.date && post.end_date) {
@@ -19,16 +19,24 @@ function dateLine(post) {
     return formatDate(post.created_at.slice(0, 10));
 }
 
-/** kind_display («Акция» / «Aksiya» / «Promotion») уже переведён сервером по заголовку Accept-Language */
-export function postCard(post) {
+/**
+ * kind_display («Акция» / «Aksiya» / «Promotion») уже переведён сервером по заголовку Accept-Language.
+ * compact: true - короткий вариант для главной (без картинки, текст обрезается до трёх строк).
+ */
+export function postCard(post, { compact = false } = {}) {
+    const image = !compact && post.image
+        ? `<img class="post-image" src="${escapeHtml(post.image)}" alt="" loading="lazy">` : '';
+
     return `
-        <article class="card">
-            ${post.image ? `<img class="card-image" src="${escapeHtml(post.image)}" alt="">` : ''}
-            <div class="card-body">
-                <span class="badge badge-${post.kind}">${escapeHtml(post.kind_display)}</span>
+        <article class="post ${compact ? 'post-compact' : ''}">
+            <div class="post-meta">
+                <span class="post-kind post-kind-${post.kind}">${escapeHtml(post.kind_display)}</span>
+                <span class="post-date">${dateLine(post)}</span>
+            </div>
+            <div class="post-body">
                 <h3>${escapeHtml(post.title)}</h3>
-                <div class="post-date">${dateLine(post)}</div>
                 <p class="post-text">${escapeHtml(post.text)}</p>
             </div>
+            ${image}
         </article>`;
 }

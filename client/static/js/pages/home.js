@@ -26,9 +26,11 @@ async function fillSection(elementId, path, renderCard, emptyText) {
     }
 }
 
-fillSection('news', '/announcements/?kind=news&page_size=3', postCard, 'Объявлений пока нет');
-fillSection('events', '/announcements/?kind=event&page_size=3', postCard, 'Скоро здесь появятся события');
-fillSection('promos', '/announcements/?kind=promo&page_size=3', postCard, 'Сейчас акций нет');
+const shortPost = post => postCard(post, { compact: true });
+
+fillSection('news', '/announcements/?kind=news&page_size=3', shortPost, 'Объявлений пока нет');
+fillSection('events', '/announcements/?kind=event&page_size=3', shortPost, 'Скоро здесь появятся события');
+fillSection('promos', '/announcements/?kind=promo&page_size=3', shortPost, 'Сейчас акций нет');
 
 const doctorsData = await fillSection('doctors', '/doctors/?page_size=4',
     doctor => doctorCard(doctor, { showDescription: false }), 'Список врачей пока пуст');

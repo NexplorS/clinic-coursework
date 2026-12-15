@@ -45,6 +45,10 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'django_filters',
 
+    # pages стоит раньше django.contrib.staticfiles: его команда runserver заменяет стандартную
+    # и отдаёт CSS/JS без кэша (см. pages/management/commands/runserver.py)
+    'pages.apps.PagesConfig',                 # страницы сайта: /, /doctors/, /cabinet/ ...
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -58,7 +62,6 @@ INSTALLED_APPS = [
     'doctors.apps.DoctorsConfig',             # специальности и врачи
     'appointments.apps.AppointmentsConfig',   # записи на приём и оценки
     'content.apps.ContentConfig',             # доска объявлений и альбом клиники
-    'pages.apps.PagesConfig',                 # страницы сайта: /, /doctors/, /cabinet/ ...
 ]
 
 MIDDLEWARE = [

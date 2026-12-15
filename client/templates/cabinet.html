@@ -26,8 +26,7 @@
     </div>
 
     <section data-panel="upcoming">
-        <div class="section-header">
-            <h2 data-i18n>Предстоящие приёмы</h2>
+        <div class="panel-actions">
             <a class="btn btn-small" href="{% url 'booking' %}" data-i18n>+ Новая запись</a>
         </div>
         <div class="list" id="upcoming-list"></div>
@@ -35,14 +34,12 @@
     </section>
 
     <section data-panel="history" class="hidden">
-        <h2 data-i18n>История посещений</h2>
         <div class="list" id="history-list"></div>
         <div id="history-pagination"></div>
     </section>
 
     <section data-panel="profile" class="hidden">
         <form class="form-card form-wide" id="profile-form" novalidate>
-            <h2 data-i18n>Мои данные</h2>
             <div class="form-row">
                 <div class="field">
                     <label for="last_name" data-i18n>Фамилия</label>
