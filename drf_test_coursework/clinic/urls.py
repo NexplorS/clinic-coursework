@@ -13,24 +13,20 @@
     /api/v1/album/...          - альбом клиники                            (content)
 
 Админ-панель открывается на трёх языках: /ru/admin/, /uz/admin/, /en/admin/
-Сайт (папка client) в режиме разработки открывается по адресу /site/ - главная страница сервера ведёт туда.
 """
-import mimetypes
-
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path, re_path
+from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import RedirectView
-from django.views.static import serve
 
 from core.views import ApiRootView
 
 urlpatterns = [
-    # главная страница сервера ведёт на сайт клиники (/site/index.html)
-    path('', RedirectView.as_view(url='/site/index.html', permanent=False)),
+    # главная страница сервера сразу ведёт на список разделов API
+    path('', RedirectView.as_view(url='/api/v1/', permanent=False)),
     path('api/v1/', ApiRootView.as_view(), name='api-root'),
 
     # смена языка (set_language), как в проекте AutoSalon
@@ -50,16 +46,9 @@ urlpatterns += i18n_patterns(
     path(f'{settings.ADMIN_URL}/', admin.site.urls),
 )
 
-# в режиме разработки Django сам раздаёт загруженные картинки и файлы сайта
+# в режиме разработки Django сам раздаёт загруженные картинки
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-    # Windows иногда отдаёт .js как text/plain, а браузер не запускает модули с таким типом
-    mimetypes.add_type('text/javascript', '.js')
-    urlpatterns += [
-        path('site/', RedirectView.as_view(url='/site/index.html', permanent=False)),
-        re_path(r'^site/(?P<path>.+)$', serve, {'document_root': settings.CLIENT_DIR}),
-    ]
 
 # заголовки админ-панели
 admin.site.site_header = _('Клиника «Здоровье» — администрирование')
