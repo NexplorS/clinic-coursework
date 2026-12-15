@@ -1,8 +1,9 @@
 /**
  * Хранение JWT-токенов в localStorage.
  *
- * access  - короткий токен (1 час), отправляется с каждым запросом в заголовке Authorization
- * refresh - длинный токен (7 дней), нужен только чтобы получить новый access
+ * access  - короткий токен (2 часа), отправляется с каждым запросом в заголовке Authorization
+ * refresh - длинный токен (1 день), нужен только чтобы получить новый access
+ * Срок жизни задаётся на сервере: SIMPLE_JWT в drf_test_coursework/clinic/settings.py
  */
 const ACCESS_KEY = 'clinic_access';
 const REFRESH_KEY = 'clinic_refresh';

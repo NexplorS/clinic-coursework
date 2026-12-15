@@ -147,6 +147,10 @@ STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# Папка с сайтом (HTML + JS). В режиме разработки Django отдаёт её по адресу /site/,
+# чтобы сайт и API запускались одной командой runserver: http://127.0.0.1:8000/
+CLIENT_DIR = BASE_DIR.parent / 'client'
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
